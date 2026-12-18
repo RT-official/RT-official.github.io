@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f5f2" />
+    <title>Rises — komunikator</title>
+    <script type="module" crossorigin src="assets/index-C1jXfdpN.js"></script>
+    <meta name="description" content="Rises — komunikator prywatny. Czaty, rozmowy, wideo i transmisje LIVE. Działa też jako aplikacja na komputerze." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Rises" />
+    <link rel="stylesheet" crossorigin href="assets/index-C8JOJsBk.css">
+  <link rel="stylesheet" href="rise-platform.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script>
+    // Wersja webowa: rejestracja service workera (offline-shell) + tryb samodzielny.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+      });
+    }
+    document.documentElement.classList.add('rs-web');
+  </script>
+  <script src="rise-security.js" defer></script>
+<script src="rise-social.js" defer></script>
+<script src="rise-platform.js" defer></script>
+<script src="rise-music.js" defer></script>
+  <script src="rise-redesign.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaminskieryk200-art.github.io/sitemap.xml

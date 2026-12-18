@@ -1,0 +1,102 @@
+/* ============================================================
+   Rises — układ dla dużych ekranów (web + Electron) i poprawki dotyku.
+   Dopisywane przez tools/platform_patch.py (marker: rise-platform).
+   Telefon (<= 767 px) zostaje bez zmian.
+   ============================================================ */
+
+/* --- wspólne --- */
+.rise-sound-row .rise-sound-select:focus-visible,
+.rise-sound-row .rise-sound-preview:focus-visible {
+  outline: 2px solid #c98a00;
+  outline-offset: 2px;
+}
+
+/* --- desktop / web na szerokim ekranie --- */
+@media (min-width: 900px) {
+  html.rise-desktop body,
+  html.rise-web body {
+    background: #fbf6ea;
+  }
+
+  /* brak przewijania całej strony — przewijają się tylko listy */
+  html.rise-desktop .phone-container,
+  html.rise-web .phone-container {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Ustawienia: dwie kolumny zamiast jednej długiej listy */
+  html.rise-desktop .settings-tab,
+  html.rise-web .settings-tab {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  html.rise-desktop .settings-tab h3,
+  html.rise-web .settings-tab h3 {
+    grid-column: 1 / -1;
+  }
+
+  /* lista czatów nie rozciąga się na całą szerokość ekranu */
+  html.rise-desktop .contacts-list,
+  html.rise-web .contacts-list {
+    max-width: 420px;
+  }
+
+  /* pole wiadomości wygodniejsze dla klawiatury i myszy */
+  html.rise-desktop .message-input input[type="text"],
+  html.rise-web .message-input input[type="text"] {
+    font-size: 15px;
+  }
+
+  /* kursor „ręka” na kafelkach — na desktopie brakuje tego sygnału */
+  html.rise-desktop .p-row,
+  html.rise-desktop .tab-button,
+  html.rise-desktop .setting-row,
+  html.rise-web .p-row,
+  html.rise-web .tab-button,
+  html.rise-web .setting-row {
+    cursor: pointer;
+  }
+}
+
+/* --- tablety 768–899 px: lżejsza wersja --- */
+@media (min-width: 768px) and (max-width: 899px) {
+  html.rise-desktop .settings-tab,
+  html.rise-web .settings-tab {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+}
+
+/* --- pasek boczny: większe cele dotyku na komputerze --- */
+@media (min-width: 900px) {
+  html.rise-desktop .side-tab,
+  html.rise-web .side-tab {
+    padding: 12px 8px;
+  }
+}
+
+/* --- bezpieczeństwo: na wąskim ekranie modal aktualizacji nie może wyjść za ekran --- */
+@media (max-width: 420px) {
+  .update-modal {
+    width: calc(100vw - 24px) !important;
+    max-height: 88dvh;
+    overflow-y: auto;
+  }
+}
+
+/* Sekcja dźwięków pozostaje w przewijalnych ustawieniach i nie obcina wierszy. */
+.settings-content .rise-sound-block {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: min-content;
+  flex: none;
+}
+.settings-content .rise-sound-row { min-width: 0; }
+.settings-content .rise-sound-row .rise-sound-select {
+  box-sizing: border-box;
+  min-width: 0 !important;
+  max-width: 100%;
+}

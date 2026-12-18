@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rises na komputer — pobieranie</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  :root { --gold:#e8a90c; --gold-d:#c68d00; --ink:#2a2114; --muted:#6d614c; --line:#efe4c9; --bg:#fffaf0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.55; }
+  .wrap { max-width:1000px; margin:0 auto; padding:32px 20px 64px; }
+  .brand { font-size:14px; letter-spacing:.35em; font-weight:800; text-transform:uppercase; margin:0 0 26px; }
+  .brand a { color:var(--ink); text-decoration:none; }
+  h1 { font-size:clamp(26px,4vw,38px); margin:0 0 10px; letter-spacing:-.02em; }
+  .lead { color:var(--muted); margin:0 0 28px; max-width:60ch; }
+  .hero { background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; margin-bottom:32px;
+           box-shadow:0 10px 30px rgba(140,110,40,.08); }
+  .hero h2 { margin:0 0 6px; font-size:19px; }
+  .hero p { margin:0 0 18px; color:var(--muted); font-size:14.5px; }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:12px; font-weight:700; text-decoration:none;
+          font-size:15px; }
+  .btn-main { background:linear-gradient(180deg,var(--gold),var(--gold-d)); color:#241c0c; }
+  .btn-alt { background:#fff; border:1.5px solid var(--line); color:var(--ink); }
+  h2.sec { font-size:15px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .card h3 { margin:0 0 4px; font-size:15.5px; }
+  .card p { margin:0 0 12px; font-size:13px; color:var(--muted); }
+  .soon { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+           color:var(--gold-d); background:#fdf3d8; border-radius:999px; padding:4px 10px; }
+  .note { margin-top:30px; font-size:13.5px; color:var(--muted); }
+  .note a { color:var(--gold-d); }
+  footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="brand"><a href="/">Rises</a></p>
+  <h1>Rises na komputer</h1>
+  <p class="lead">Najszybciej uruchomisz Rises w przeglądarce — wygląda i działa tak samo jak aplikacja, a aktualizuje się sama.</p>
+
+  <div class="hero">
+    <h2>Wersja webowa (zalecana)</h2>
+    <p>Działa w Chrome, Edge, Safari i Firefoksie. Możesz ją zainstalować jak zwykły program — pojawi się w menu Start lub Docku.</p>
+    <div class="btns">
+      <a class="btn btn-main" href="/web/">Otwórz Rises w przeglądarce</a>
+      <a class="btn btn-alt" href="https://zxmnhbkqhupoaaocwzhw.supabase.co/storage/v1/object/public/app-releases/rise-v3.2.0.apk">Pobierz wersję na Androida</a>
+    </div>
+  </div>
+
+  <h2 class="sec">Paczki instalacyjne dla systemów</h2>
+  <div class="grid">
+      <div class="card">
+        <h3>Windows</h3>
+        <p>Przenośny program .exe · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-windows.surge.sh/rise-v2.65.0-desktop-windows.exe">Pobierz</a>
+      </div>
+      <div class="card">
+        <h3>macOS</h3>
+        <p>Archiwum .zip z aplikacją · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-mac.surge.sh/rise-v2.65.0-desktop-macos.zip">Pobierz</a>
+      </div>
+      <div class="card">
+        <h3>Linux .deb</h3>
+        <p>Debian, Ubuntu, Mint · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-linux.surge.sh/rise-v2.65.0-desktop-linux.deb">Pobierz</a>
+      </div>
+      <div class="card">
+        <h3>Linux .rpm</h3>
+        <p>Fedora, openSUSE · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-fedora.surge.sh/rise-v2.65.0-desktop-linux.rpm">Pobierz</a>
+      </div>
+      <div class="card">
+        <h3>AppImage</h3>
+        <p>Uniwersalny, bez instalacji · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-linux.surge.sh/rise-v2.65.0-desktop-linux.AppImage">Pobierz</a>
+      </div>
+      <div class="card">
+        <h3>Archiwum tar.gz</h3>
+        <p>Przenośne archiwum · v2.65.0</p>
+        <a class="btn btn-main" href="https://rises-fedora.surge.sh/rise-v2.65.0-desktop-linux.tar.gz">Pobierz</a>
+      </div>
+  </div>
+
+  <p class="note">Paczki komputerowe są w starszej wersji 2.65.0 i nie zawierają najnowszych poprawek. Wersja webowa jest aktualniejsza. Na macOS dostępne jest archiwum ZIP, a nie plik DMG.</p>
+
+  <footer>Rises — komunikator prywatny. <a href="/">Strona główna</a> · <a href="/panel/">Panel</a></footer>
+</div>
+</body>
+</html>

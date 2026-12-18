@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rises Ads — panel reklamodawcy</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --porcelain:#fbf7ef; --paper:#fff; --sand:#f6efe1; --line:#e8dcc4;
+    --ink:#241a08; --ink-soft:#6d5c3c; --ink-mute:#9c8b6a;
+    --gold:#f2b705; --gold-deep:#c98a00; --gold-soft:#ffd766; --gold-tint:#fff6d9;
+    --ok:#0f7b4f; --err:#b3261e;
+    --r:16px; --card:0 1px 2px #241a080a, 0 18px 44px -28px #241a0833;
+  }
+  body{font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--porcelain);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header.top{border-bottom:1px solid var(--line);background:#ffffffe6;backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+  .top-in{display:flex;align-items:center;gap:14px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+  .brand .badge{width:34px;height:34px;border-radius:11px;background:linear-gradient(150deg,var(--gold-soft),var(--gold-deep));display:grid;place-items:center;color:#241a08;font-weight:800;font-size:.95rem}
+  .spacer{flex:1}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px;transition:transform .15s,box-shadow .15s,background .15s}
+  button:active{transform:scale(.985)}
+  .btn{background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:#241a08;font-weight:700;padding:11px 18px;box-shadow:0 1px 0 #ffffff80 inset,0 10px 22px -14px #c98a00aa}
+  .btn:hover{background:linear-gradient(150deg,#ffe38c,#f7c233)}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink-soft);box-shadow:none;font-weight:600}
+  .btn.ghost:hover{background:var(--sand)}
+  .btn.sm{padding:8px 13px;font-size:.85rem}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--card);padding:22px}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  h1{font-size:1.7rem;letter-spacing:-.02em;line-height:1.2}
+  h2{font-size:1.15rem;letter-spacing:-.01em}
+  h3{font-size:.95rem}
+  p.muted,span.muted,small{color:var(--ink-mute)}
+  label{display:block;font-size:.8rem;font-weight:600;color:var(--ink-soft);margin-bottom:5px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:0;border-color:#f2b70599;box-shadow:0 0 0 4px #f2b70522}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .field{margin-bottom:14px}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px}
+  .pill.draft{background:#f1ece1;color:#6d5c3c}
+  .pill.review{background:#fff3d6;color:#8a5a00}
+  .pill.active{background:#e5f6ee;color:#0f7b4f}
+  .pill.paused{background:#fdecec;color:#b3261e}
+  .kpi{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .table th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+  .table td{padding:11px 10px;border-bottom:1px solid #f3ecdd;vertical-align:middle}
+  .msg{padding:10px 13px;border-radius:12px;font-size:.86rem;margin:10px 0}
+  .msg.ok{background:#e5f6ee;color:#0f7b4f}
+  .msg.err{background:#fdecec;color:#b3261e}
+  .preview{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#fff8e2,#fff1cf);border:1px solid #f2b7054d;border-radius:14px;padding:10px 12px}
+  .preview img{width:38px;height:38px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:#fff}
+  .preview .ph{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:#fff;border:1px dashed var(--line);font-size:1.2rem}
+  .preview b{font-size:.8rem}
+  .preview .ad-tag{font-size:.55rem;color:var(--ink-mute);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+  .preview small{display:block;font-size:.7rem;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .preview .cta{margin-left:auto;font-size:.72rem;font-weight:700;color:#8a5a00;white-space:nowrap}
+  .hidden{display:none!important}
+  main{padding:34px 0 70px}
+  .hero{padding:44px 0 10px}
+  .hero h1{font-size:2.2rem;max-width:20ch}
+  .hero p{color:var(--ink-soft);max-width:56ch;margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:20px 0;color:var(--ink-mute);font-size:.8rem}
+  .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step b{display:block;margin-bottom:4px}
+  .step small{color:var(--ink-soft)}
+  .num{width:26px;height:26px;border-radius:9px;background:var(--gold-tint);color:#8a5a00;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><div class="badge">R</div><div>Rises <span style="color:var(--gold-deep)">Ads</span></div></div>
+    <div class="spacer"></div>
+    <div id="hdrUser" class="hidden" style="display:flex;gap:10px;align-items:center">
+      <span class="muted" id="hdrEmail" style="font-size:.85rem"></span>
+      <button class="btn ghost sm" id="btnLogout">Wyloguj</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= LOGOWANIE ================= -->
+  <section id="view-auth" class="hidden">
+    <div class="hero"><h1>Reklamy w Rises</h1>
+      <p>Dotrzyj do użytkowników komunikatora Rises. Płacisz za faktyczne wyświetlenie reklamy — bez abonamentu, bez zobowiązań.</p>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <h2 style="margin-bottom:14px">Zaloguj się</h2>
+        <p style="font-size:.82rem;color:var(--ink-mute);margin:-6px 0 12px">Administrator? <a href="./admin/" style="color:var(--gold-deep);font-weight:600">Panel akceptacji reklam →</a></p>
+        <div class="field"><label>E-mail</label><input id="li-email" type="email" autocomplete="email" placeholder="ty@firma.pl"></div>
+        <div class="field"><label>Hasło</label><input id="li-pass" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+        <button class="btn" id="btnLogin" style="width:100%">Zaloguj</button>
+        <div id="li-msg"></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:14px">Załóż konto firmy</h2>
+        <div class="field"><label>E-mail</label><input id="rg-email" type="email" autocomplete="email" placeholder="ty@firma.pl"></div>
+        <div class="field"><label>Hasło (min. 8 znaków)</label><input id="rg-pass" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+        <button class="btn ghost" id="btnRegister" style="width:100%">Utwórz konto</button>
+        <div id="rg-msg"></div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Zakładasz konto firmy</b><small>Nazwa, NIP, strona — 2 minuty.</small></div>
+      <div class="step"><div class="num">2</div><b>Doładowujesz portfel</b><small>Przelew lub BLIK. Środki schodzą tylko za wyświetlenia.</small></div>
+      <div class="step"><div class="num">3</div><b>Tworzysz kreację</b><small>Obrazek, tytuł, przycisk. Widzisz podgląd jak w aplikacji.</small></div>
+      <div class="step"><div class="num">4</div><b>Emisja po akceptacji</b><small>Reklama rusza po zatwierdzeniu i przy dodatnim saldzie.</small></div>
+    </div>
+  </section>
+
+  <!-- ================= ONBOARDING FIRMY ================= -->
+  <section id="view-onboarding" class="hidden">
+    <div class="hero"><h1>Dane firmy</h1><p>Potrzebujemy ich do rozliczenia i faktury. Widoczne tylko dla Ciebie i administracji.</p></div>
+    <div class="card" style="margin-top:20px;max-width:560px">
+      <div class="field"><label>Nazwa firmy *</label><input id="ob-company" placeholder="np. Kawiarnia Świt sp. z o.o."></div>
+      <div class="field"><label>NIP</label><input id="ob-nip" placeholder="np. 1234567890"></div>
+      <div class="field"><label>E-mail kontaktowy</label><input id="ob-email" type="email" placeholder="kontakt@firma.pl"></div>
+      <div class="field"><label>Strona www</label><input id="ob-site" placeholder="https://firma.pl"></div>
+      <button class="btn" id="btnOnboard">Zapisz i przejdź do panelu</button>
+      <div id="ob-msg"></div>
+    </div>
+  </section>
+
+  <!-- ================= PANEL ================= -->
+  <section id="view-panel" class="hidden">
+    <div class="row" style="align-items:flex-end;margin-bottom:18px">
+      <div><h1>Panel reklamodawcy</h1><p class="muted" id="panelCompany" style="font-size:.9rem"></p></div>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn" id="btnNewCampaign">+ Nowa reklama</button>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:18px">
+      <div class="card"><small>Saldo portfela</small><div class="kpi" id="kpiBalance">—</div><small id="kpiBalanceHint"></small></div>
+      <div class="card"><small>Cena za wyświetlenie</small><div class="kpi" id="kpiPrice">—</div><small>jedno naliczenie na użytkownika dziennie</small></div>
+      <div class="card"><small>Wyświetlenia / kliknięcia</small><div class="kpi" id="kpiTotals">—</div><small id="kpiSpend"></small></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="row" style="align-items:center;margin-bottom:12px"><h2>Twoje reklamy</h2><div class="spacer" style="flex:1"></div><button class="btn ghost sm" id="btnRefresh">Odśwież</button></div>
+        <div style="overflow-x:auto"><table class="table" id="tblCampaigns">
+          <thead><tr><th>Kreacja</th><th>Status</th><th>Wyśw.</th><th>Klik.</th><th>CTR</th><th>Wydano</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="muted" id="campaignsEmpty" style="font-size:.85rem;margin-top:12px">Nie masz jeszcze reklam. Kliknij „+ Nowa reklama".</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom:12px">Portfel i doładowania</h2>
+        <div class="row" style="align-items:flex-end">
+          <div style="flex:1;min-width:120px"><label>Kwota doładowania (zł)</label><input id="top-amount" type="number" min="50" step="10" value="100"></div>
+          <button class="btn ghost" id="btnTopup">Zamów doładowanie</button>
+        </div>
+        <div id="top-msg" role="status"></div>
+        <div id="topInstructions" class="hidden" style="margin-top:12px;background:var(--gold-tint);border:1px solid #f2b7054d;border-radius:12px;padding:14px">
+          <h3 style="margin-bottom:6px">Dane do przelewu</h3>
+          <div style="font-size:.85rem">
+            Numer konta: <b>08 1020 1042 0000 8102 0426 0048</b><br>
+            Kwota: <b id="tiAmount">—</b><br>
+            Tytuł przelewu: <b id="tiRef">—</b>
+          </div>
+          <p class="muted" style="font-size:.78rem;margin-top:8px">To dane dla zarejestrowanego zlecenia. Środki pojawią się na saldzie po ręcznym potwierdzeniu wpłaty.</p>
+        </div>
+        <h3 style="margin:18px 0 8px">Historia</h3>
+        <div style="max-height:230px;overflow:auto"><table class="table" id="tblLedger"><thead><tr><th>Data</th><th>Operacja</th><th>Kwota</th><th>Saldo</th></tr></thead><tbody></tbody></table></div>
+        <p class="muted" id="ledgerEmpty" style="font-size:.85rem">Brak operacji.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KREATOR ================= -->
+  <section id="view-editor" class="hidden">
+    <div class="row" style="align-items:center;margin-bottom:16px">
+      <div><h1 id="edTitle">Nowa reklama</h1><p class="muted" style="font-size:.9rem">Kreacja pojawia się na liście czatów u użytkowników bez Premium.</p></div>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn ghost sm" id="btnBackPanel">← Wróć</button>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="field"><label>Tytuł (max 40 znaków) *</label><input id="ed-name" maxlength="40" placeholder="np. Kawa w Świcie -20%"></div>
+        <div class="field"><label>Treść (max 80 znaków) *</label><input id="ed-body" maxlength="80" placeholder="np. Pierwsza kawa z dostawą gratis w tę sobotę."></div>
+        <div class="field"><label>Etykieta przycisku (max 16 znaków)</label><input id="ed-cta" maxlength="16" placeholder="np. Sprawdź"></div>
+        <div class="field"><label>Link docelowy *</label><input id="ed-link" placeholder="https://firma.pl/oferta"></div>
+        <div class="field"><label>Obrazek 1:1 (PNG/JPG, do 512 kB)</label><input id="ed-image" type="file" accept="image/png,image/jpeg"></div>
+        <div class="row">
+          <button class="btn ghost" id="btnSaveDraft">Zapisz szkic</button>
+          <button class="btn" id="btnSubmit">Zgłoś do emisji</button>
+        </div>
+        <div id="ed-msg"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Podgląd w aplikacji</h3>
+        <div class="preview" style="margin-bottom:14px">
+          <img id="pv-img" class="hidden" alt="">
+          <div class="ph" id="pv-ph">📢</div>
+          <div style="min-width:0;flex:1">
+            <b id="pv-title">Tytuł reklamy<span class="ad-tag">AD</span></b>
+            <small id="pv-body">Treść reklamy</small>
+          </div>
+          <span class="cta" id="pv-cta">Sprawdź</span>
+        </div>
+        <div style="font-size:.82rem;color:var(--ink-soft)">
+          <b>Jak liczymy wyświetlenia</b>
+          <p style="margin:6px 0 10px">Wyświetlenie to pokazanie bannera użytkownikowi, który nie ma Premium. Jedno wyświetlenie na użytkownika na dobę — powtórne wejścia tego samego dnia nie są naliczane.</p>
+          <b>Zasady treści</b>
+          <p style="margin:6px 0">Bez treści nielegalnych, hazardu, alkoholu bez zezwolenia i obietnic bez pokrycia. Reklama rusza po zatwierdzeniu i przy dodatnim saldzie portfela.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Rises Ads · panel reklamodawcy · rozliczenie za wyświetlenia (CPM/CPV) · <span id="ftrPrice"></span></div></footer>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SB_URL = 'https://zxmnhbkqhupoaaocwzhw.supabase.co';
+const SB_KEY = 'sb_publishable_wZDLcF79U5_urQcXmUneOw_eykEZ5Sb';
+const sb = createClient(SB_URL, SB_KEY);
+
+const $ = (id) => document.getElementById(id);
+const views = ['auth','onboarding','panel','editor'];
+let state = { user:null, advertiser:null, pricing:null, editing:null, imageUrl:null };
+
+function show(name){
+  views.forEach(v => $('view-'+v).classList.toggle('hidden', v !== name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function msg(el, text, kind){
+  const d = $(el);
+  d.innerHTML = text ? `<div class="msg ${kind||'ok'}">${text}</div>` : '';
+}
+function money(n){ return (Number(n)||0).toFixed(2) + ' zł'; }
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ---------- start ---------- */
+async function boot(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if (session) return afterLogin(session.user);
+  show('auth');
+}
+
+$('btnLogin').addEventListener('click', async () => {
+  msg('li-msg','');
+  const email = $('li-email').value.trim(), pass = $('li-pass').value;
+  if (!email || !pass) return msg('li-msg','Podaj e-mail i hasło.','err');
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) return msg('li-msg', 'Nie udało się zalogować: ' + error.message, 'err');
+  afterLogin(data.user);
+});
+
+$('btnRegister').addEventListener('click', async () => {
+  msg('rg-msg','');
+  const email = $('rg-email').value.trim(), pass = $('rg-pass').value;
+  if (!email || pass.length < 8) return msg('rg-msg','Podaj e-mail i hasło (min. 8 znaków).','err');
+  const { data, error } = await sb.auth.signUp({ email, password: pass });
+  if (error) return msg('rg-msg','Nie udało się utworzyć konta: ' + error.message, 'err');
+  if (!data.session) return msg('rg-msg','Konto utworzone. Potwierdź adres e-mail, a potem się zaloguj.','ok');
+  afterLogin(data.user);
+});
+
+$('btnLogout').addEventListener('click', async () => {
+  await sb.auth.signOut();
+  location.reload();
+});
+
+async function afterLogin(user){
+  state.user = user;
+  $('hdrUser').classList.remove('hidden');
+  $('hdrEmail').textContent = user.email;
+
+  const { data: pricing } = await sb.from('ad_pricing').select('*').maybeSingle();
+  state.pricing = pricing || { price_per_impression: 0.02, currency: 'PLN', min_topup: 50 };
+  $('ftrPrice').textContent = `${Number(state.pricing.price_per_impression).toFixed(2)} zł za wyświetlenie`;
+
+  const { data: adv } = await sb.from('advertisers').select('*').eq('owner', user.id).maybeSingle();
+  if (!adv){
+    $('ob-email').value = user.email || '';
+    return show('onboarding');
+  }
+  state.advertiser = adv;
+  show('panel');
+  refreshPanel();
+}
+
+/* ---------- onboarding ---------- */
+$('btnOnboard').addEventListener('click', async () => {
+  msg('ob-msg','');
+  const company = $('ob-company').value.trim();
+  if (!company) return msg('ob-msg','Podaj nazwę firmy.','err');
+  const { data, error } = await sb.from('advertisers').insert({
+    owner: state.user.id, company,
+    nip: $('ob-nip').value.trim() || null,
+    contact_email: $('ob-email').value.trim() || null,
+    website: $('ob-site').value.trim() || null
+  }).select().single();
+  if (error) return msg('ob-msg','Błąd: ' + error.message,'err');
+  state.advertiser = data;
+  show('panel');
+  refreshPanel();
+});
+
+/* ---------- panel ---------- */
+async function refreshPanel(){
+  const adv = state.advertiser; if (!adv) return;
+  $('panelCompany').textContent = adv.company + (adv.status === 'blocked' ? ' · konto zablokowane' : '');
+  const p = state.pricing || {};
+  $('kpiPrice').textContent = Number(p.price_per_impression || 0.02).toFixed(2) + ' zł';
+  $('top-amount').min = p.min_topup || 50;
+
+  const { data: wallet } = await sb.from('ad_wallets').select('*').eq('advertiser', adv.id).maybeSingle();
+  const bal = wallet ? Number(wallet.balance_pln) : 0;
+  $('kpiBalance').textContent = money(bal);
+  $('kpiBalanceHint').textContent = bal > 0 ? 'Reklamy mogą się emitować.' : 'Doładuj portfel, aby uruchomić emisję.';
+
+  const { data: camps, error: ce } = await sb.rpc('my_ad_campaigns');
+  const rows = camps || [];
+  const tbody = $('tblCampaigns').querySelector('tbody');
+  tbody.innerHTML = '';
+  let imp = 0, clk = 0, spend = 0;
+  rows.forEach(c => {
+    imp += Number(c.impressions||0); clk += Number(c.clicks||0); spend += Number(c.spend_pln||0);
+    const status = c.active ? 'active' : (c.status || 'draft');
+    const label = {active:'emituje', draft:'szkic', review:'do akceptacji', paused:'wstrzymana'}[status] || status;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div style="display:flex;gap:10px;align-items:center;min-width:180px">
+        ${c.image_url ? `<img src="${esc(c.image_url)}" style="width:34px;height:34px;border-radius:9px;object-fit:cover">` : `<div class="ph" style="width:34px;height:34px">📢</div>`}
+        <div style="min-width:0"><b style="font-size:.85rem">${esc(c.title)}</b><br><small class="muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">${esc(c.body)}</small></div>
+      </div></td>
+      <td><span class="pill ${status}">${label}</span></td>
+      <td>${Number(c.impressions||0)}</td>
+      <td>${Number(c.clicks||0)}</td>
+      <td>${Number(c.ctr||0).toFixed(2)}%</td>
+      <td>${money(c.spend_pln)}</td>`;
+    tbody.appendChild(tr);
+  });
+  $('campaignsEmpty').classList.toggle('hidden', rows.length > 0);
+  $('kpiTotals').textContent = `${imp} / ${clk}`;
+  $('kpiSpend').textContent = 'wydano ' + money(spend);
+
+  const { data: ledger } = await sb.from('ad_ledger').select('*').eq('advertiser', adv.id).order('created_at',{ascending:false}).limit(20);
+  const lb = $('tblLedger').querySelector('tbody'); lb.innerHTML = '';
+  (ledger||[]).forEach(l => {
+    const tr = document.createElement('tr');
+    const kind = {topup:'doładowanie', impression:'wyświetlenie', click:'kliknięcie', refund:'zwrot', adjust:'korekta'}[l.kind] || l.kind;
+    tr.innerHTML = `<td>${new Date(l.created_at).toLocaleDateString('pl-PL')}</td><td>${kind}</td>
+      <td style="color:${Number(l.amount)<0?'var(--err)':'var(--ok)'}">${Number(l.amount)>0?'+':''}${money(l.amount)}</td>
+      <td>${l.balance_after != null ? money(l.balance_after) : '—'}</td>`;
+    lb.appendChild(tr);
+  });
+  $('ledgerEmpty').classList.toggle('hidden', (ledger||[]).length > 0);
+}
+
+$('btnRefresh').addEventListener('click', refreshPanel);
+
+// Dane przelewu dotyczą wyłącznie ostatnio utworzonego zlecenia.
+$('top-amount').addEventListener('input', () => {
+  if (!$('topInstructions').classList.contains('hidden')) {
+    $('topInstructions').classList.add('hidden');
+    msg('top-msg', 'Kwota została zmieniona. Poprzednie zlecenie pozostaje zapisane; aby otrzymać nowe dane, zamów nowe doładowanie.', '');
+  }
+});
+$('btnTopup').addEventListener('click', async () => {
+  msg('top-msg', '');
+  $('topInstructions').classList.add('hidden');
+  const amount = Number($('top-amount').value);
+  const min = Number(state.pricing?.min_topup || 50);
+  if (!Number.isFinite(amount) || amount < min || Math.abs(amount * 100 - Math.round(amount * 100)) > 0.000001)
+    return msg('top-msg', `Podaj poprawną kwotę (minimum ${min} zł, maksymalnie dwa miejsca po przecinku).`, 'err');
+  const button = $('btnTopup');
+  button.disabled = true;
+  const ref = 'DEP-' + Date.now().toString(36).toUpperCase();
+  try {
+    const { error } = await sb.from('ad_topups').insert({ advertiser: state.advertiser.id, amount_pln: amount, reference: ref, method: 'przelew' });
+    if (error) return msg('top-msg', 'Nie udało się zarejestrować zlecenia: ' + error.message, 'err');
+    $('tiAmount').textContent = money(amount);
+    $('tiRef').textContent = ref;
+    // Nie pokazuj danych ze starą kwotą, jeśli w trakcie zapisu zmieniono pole.
+    if (Number($('top-amount').value) !== amount) {
+      msg('top-msg', 'Zlecenie zapisane na ' + money(amount) + ', tytuł: ' + ref + '. Kwota w polu została zmieniona; nie jest to kwota tego zlecenia.', '');
+    } else {
+      msg('top-msg', 'Zlecenie zarejestrowane. Użyj kwoty i tytułu podanych poniżej.', 'ok');
+      $('topInstructions').classList.remove('hidden');
+    }
+  } catch (e) { msg('top-msg', 'Nie udało się potwierdzić zlecenia. Sprawdź jego status przed ponowieniem.', 'err'); }
+  finally { button.disabled = false; }
+});
+
+/* ---------- kreator ---------- */
+$('btnNewCampaign').addEventListener('click', () => {
+  state.editing = null; state.imageUrl = null;
+  $('edTitle').textContent = 'Nowa reklama';
+  ['ed-name','ed-body','ed-cta','ed-link'].forEach(id => $(id).value = '');
+  $('ed-image').value = ''; msg('ed-msg','');
+  updatePreview(); show('editor');
+});
+$('btnBackPanel').addEventListener('click', () => { show('panel'); refreshPanel(); });
+
+function updatePreview(){
+  const t = $('ed-name').value.trim() || 'Tytuł reklamy';
+  const b = $('ed-body').value.trim() || 'Treść reklamy';
+  $('pv-title').innerHTML = esc(t) + '<span class="ad-tag">AD</span>';
+  $('pv-body').textContent = b;
+  $('pv-cta').textContent = $('ed-cta').value.trim() || 'Sprawdź';
+  if (state.imageUrl){
+    $('pv-img').src = state.imageUrl;
+    $('pv-img').classList.remove('hidden');
+    $('pv-ph').classList.add('hidden');
+  } else {
+    $('pv-img').classList.add('hidden');
+    $('pv-ph').classList.remove('hidden');
+  }
+}
+['ed-name','ed-body','ed-cta'].forEach(id => $(id).addEventListener('input', updatePreview));
+
+$('ed-image').addEventListener('change', async (ev) => {
+  const file = ev.target.files[0]; if (!file) return;
+  if (file.size > 512*1024) return msg('ed-msg','Obrazek jest za duży (max 512 kB).','err');
+  msg('ed-msg','Wgrywanie obrazka…','ok');
+  const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'') || 'png';
+  const path = `ads/${state.user.id}-${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from('app-releases').upload(path, file, { cacheControl:'3600', contentType:file.type, upsert:false });
+  if (error) return msg('ed-msg','Błąd wgrywania: ' + error.message,'err');
+  const { data } = sb.storage.from('app-releases').getPublicUrl(path);
+  state.imageUrl = data.publicUrl;
+  msg('ed-msg','Obrazek wgrany.','ok');
+  updatePreview();
+});
+
+async function saveCampaign(status){
+  msg('ed-msg','');
+  const title = $('ed-name').value.trim();
+  const body = $('ed-body').value.trim();
+  const link = $('ed-link').value.trim();
+  if (!title || !body) return msg('ed-msg','Uzupełnij tytuł i treść.','err');
+  if (link && !/^https?:\/\//i.test(link)) return msg('ed-msg','Link musi zaczynać się od http:// lub https://','err');
+  const payload = {
+    advertiser_id: state.advertiser.id, title, body, link: link || null,
+    link_label: $('ed-cta').value.trim() || 'Sprawdź',
+    image_url: state.imageUrl, action: 'website',
+    active: false, status, weight: 1
+  };
+  const q = state.editing
+    ? sb.from('ads').update(payload).eq('id', state.editing).select().single()
+    : sb.from('ads').insert(payload).select().single();
+  const { data, error } = await q;
+  if (error) return msg('ed-msg','Błąd: ' + error.message, 'err');
+  state.editing = data.id;
+  msg('ed-msg', status === 'review'
+    ? 'Reklama zgłoszona. Ruszamy z emisją po akceptacji — dostaniesz ją na liście ze statusem „do akceptacji".'
+    : 'Szkic zapisany.', 'ok');
+}
+
+$('btnSaveDraft').addEventListener('click', () => saveCampaign('draft'));
+$('btnSubmit').addEventListener('click', () => saveCampaign('review'));
+
+boot();
+</script>
+</body>
+</html>
