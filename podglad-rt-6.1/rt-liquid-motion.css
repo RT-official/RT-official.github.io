@@ -1,0 +1,64 @@
+/* Add after rt-redesign-2027.css. Opt-in: existing Liquid setting only. */
+@media (max-width:767px) {
+ html[data-rise-glass="liquid"] .phone-container .tab-bar {
+  isolation:isolate; overflow:hidden; border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  background:color-mix(in srgb,var(--bg-surface,#fff) 54%,transparent)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.32)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.35)!important;
+  backdrop-filter:blur(10px) saturate(1.35)!important;
+ }
+ @supports (backdrop-filter:url("#rt-backdrop-refract")) {
+  html[data-rise-glass="liquid"] .phone-container .tab-bar {
+   backdrop-filter:url("#rt-backdrop-refract") blur(4px) saturate(1.35)!important;
+  }
+ }
+ html[data-rise-glass="liquid"] .phone-container .tab-bar .tab-item {position:relative;z-index:1}
+ html[data-rise-glass="liquid"] .phone-container .tab-bar .tab-item.active:not(.tab-plus) {background:transparent!important;box-shadow:none!important}
+ .rt-motion-lens {display:none;pointer-events:none}
+ html[data-rise-glass="liquid"] .phone-container .tab-bar .rt-motion-lens:not([hidden]) {
+  display:block;position:absolute;left:0;top:0;z-index:0;pointer-events:none;
+  border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.28);box-sizing:border-box;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.12);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),width .3s ease,height .3s ease;
+ }
+}
+@media (prefers-reduced-motion:reduce) {.rt-motion-lens {transition:none!important}}
+@media (prefers-contrast:more) {html[data-rise-glass="liquid"] .phone-container .tab-bar {background:var(--bg-surface,#fff)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* Liquid controls on existing RT buttons; no DOM or handler replacement. */
+@media (max-width:767px) {
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn),
+ html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close {
+  min-height:44px;
+  border:1px solid rgba(255,255,255,.30)!important;
+  border-radius:999px!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05)),color-mix(in srgb,var(--bg-surface,#fff) 55%,transparent)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.36),0 3px 12px rgba(0,0,0,.12)!important;
+  -webkit-backdrop-filter:blur(9px) saturate(1.3);
+  backdrop-filter:blur(9px) saturate(1.3);
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+ }
+ @supports (backdrop-filter:url("#rt-backdrop-refract")) {
+  html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn),
+  html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close {
+   backdrop-filter:url("#rt-backdrop-refract") blur(3px) saturate(1.3);
+  }
+ }
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn):active:not(:disabled),
+ html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close:active {transform:scale(.96);filter:brightness(.96)}
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn):focus-visible,
+ html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close:focus-visible {outline:2px solid #577ec2!important;outline-offset:3px}
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn):disabled {opacity:.5;box-shadow:none!important}
+}
+@media (prefers-reduced-motion:reduce) {
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn),
+ html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close {transition:none!important}
+}
+@media (prefers-contrast:more) {
+ html[data-rise-glass="liquid"] .phone-container :is(.chat-header button,.tab-header button,.input-action-btn,.settings-action-btn,.edit-avatar-btn),
+ html[data-rise-glass="liquid"] .rt-more-sheet .rt-more-close {background:var(--bg-surface,#fff)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid currentColor!important}
+}
+/* Hide the previous visible lens so only the new indicator is drawn. */
+html[data-rise-glass="liquid"] .phone-container .tab-bar .rise-liquid-lens {visibility:hidden!important;pointer-events:none!important}

@@ -1,0 +1,1057 @@
+/* RT 5.0 — design RTT demo na PRAWDZIWYM DOM RT 3.46.46.
+   Bundle CSS ma reguły .phone-container .contacts-list .contact-item
+   z !important (białe karty) — dlatego każdy selektor ma prefiks
+   html[data-rt5-theme] body .phone-container (wyższa specyficzność),
+   a arkusz jest przenoszony na koniec <head> przez rt-5-theme-toggle.js. */
+:root{--rt5-card-r:40px}
+html,body{margin:0;padding:0}
+
+/* ===== ZMIENNE: bundle maluje var(--bg-main) itd. — przejmujemy je ===== */
+html[data-rt5-theme] body .phone-container{
+  --bg-main:transparent!important;--bg-surface:rgba(255,255,255,.14)!important;
+  --bg-elevated:rgba(255,255,255,.18)!important;--bg-hover:rgba(255,255,255,.22)!important;
+  --bg-input:rgba(255,255,255,.16)!important;--bg-bubble-me:#ff3b30!important;
+  --bg-bubble-them:rgba(255,255,255,.18)!important;--border-subtle:rgba(255,255,255,.28)!important;
+  --text-primary:#fff!important;--text-secondary:#f3e9ff!important;--text-muted:#e2d4f7!important;
+  --rz-surface:rgba(255,255,255,.16)!important;--rz-surface-2:rgba(255,255,255,.22)!important;
+  --rz-line:rgba(255,255,255,.3)!important;--liquid-surface:rgba(255,255,255,.16)!important;
+  --liquid-edge:rgba(255,255,255,.45)!important;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+html[data-rt5-theme="light"] body .phone-container{
+  --text-primary:#2a123f!important;--text-secondary:#553a6e!important;--text-muted:#7a6394!important;
+  --bg-surface:rgba(255,255,255,.55)!important;--bg-elevated:rgba(255,255,255,.65)!important;
+  --bg-input:rgba(255,255,255,.6)!important;--bg-bubble-them:rgba(255,255,255,.75)!important;
+  --border-subtle:rgba(120,80,160,.25)!important}
+
+/* ===== TŁO ZE ZRZUTU RTT (ciemny = domyślny) ===== */
+html[data-rt5-theme] body,
+html[data-rt5-theme] body .phone-container,
+html[data-rt5-theme] body .phone-container .phone-screen,
+html[data-rt5-theme] body .phone-container .screen-content,
+html[data-rt5-theme] body .phone-container .tab-view,
+html[data-rt5-theme] body .phone-container .chats-tab,
+html[data-rt5-theme] body .phone-container .contacts-tab,
+html[data-rt5-theme] body .phone-container .profile-tab,
+html[data-rt5-theme] body .phone-container .settings-tab,
+html[data-rt5-theme] body .phone-container .chat-window,
+html[data-rt5-theme] body .auth-screen,
+html[data-rt5-theme] body #root{
+  background:
+    radial-gradient(90% 42% at 8% 4%,rgba(255,45,120,.75),transparent 62%),
+    radial-gradient(80% 40% at 96% 2%,rgba(88,28,160,.9),transparent 64%),
+    radial-gradient(70% 38% at 104% 34%,rgba(255,140,40,.62),transparent 64%),
+    radial-gradient(90% 45% at 50% 108%,rgba(214,40,90,.65),transparent 66%),
+    linear-gradient(168deg,#34104f 0%,#4a1458 30%,#64173f 62%,#571233 100%)!important;
+  background-attachment:fixed!important;color:#fff!important}
+html[data-rt5-theme="light"] body,
+html[data-rt5-theme="light"] body .phone-container,
+html[data-rt5-theme="light"] body .phone-container .phone-screen,
+html[data-rt5-theme="light"] body .phone-container .screen-content,
+html[data-rt5-theme="light"] body .phone-container .tab-view,
+html[data-rt5-theme="light"] body .phone-container .chat-window,
+html[data-rt5-theme="light"] body .auth-screen,
+html[data-rt5-theme="light"] body #root{
+  background:
+    radial-gradient(90% 42% at 8% 4%,rgba(255,120,180,.65),transparent 62%),
+    radial-gradient(80% 40% at 96% 2%,rgba(120,180,255,.7),transparent 64%),
+    radial-gradient(70% 38% at 104% 34%,rgba(255,190,90,.7),transparent 64%),
+    radial-gradient(90% 45% at 50% 108%,rgba(110,231,183,.7),transparent 66%),
+    linear-gradient(168deg,#fff1f6 0%,#f3e8ff 34%,#e0f2fe 68%,#dcfce7 100%)!important;
+  color:#2a123f!important}
+
+/* ===== NAGŁÓWEK: duży biały tytuł na gradiencie ===== */
+html[data-rt5-theme] body .phone-container .tab-header,
+html[data-rt5-theme] body .phone-container .chat-header,
+html[data-rt5-theme] body .phone-container .settings-header{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  padding:calc(22px + env(safe-area-inset-top,0px)) 22px 6px!important;color:#fff!important}
+html[data-rt5-theme="light"] body .phone-container .tab-header,
+html[data-rt5-theme="light"] body .phone-container .chat-header,
+html[data-rt5-theme="light"] body .phone-container .settings-header{color:#2a123f!important}
+html[data-rt5-theme] body .phone-container .tab-header .logo-header h2,
+html[data-rt5-theme] body .phone-container .tab-header h1,
+html[data-rt5-theme] body .phone-container .tab-header h2,
+html[data-rt5-theme] body .phone-container .settings-header h1,
+html[data-rt5-theme] body .phone-container .settings-header h2{
+  font-size:42px!important;font-weight:800!important;letter-spacing:-1px!important;
+  line-height:1.05!important;color:inherit!important;margin:0!important}
+html[data-rt5-theme] body .phone-container .logo-header button{
+  width:46px!important;height:46px!important;border-radius:50%!important;color:#fff!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.34),rgba(255,255,255,.14))!important;
+  border:1px solid rgba(255,255,255,.6)!important;font-size:1.15rem!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(20,4,40,.3)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+html[data-rt5-theme="light"] body .phone-container .logo-header button{color:#2a123f!important}
+html[data-rt5-theme] body .phone-container .logo-mini{width:40px!important;height:40px!important}
+html[data-rt5-theme] body .phone-container .contacts-list,
+html[data-rt5-theme] body .phone-container .directory-list,
+html[data-rt5-theme] body .phone-container .settings-content,
+html[data-rt5-theme] body .phone-container .profile-content{
+  background:transparent!important;padding:14px 18px 124px!important}
+
+/* ===== WYSZUKIWARKA: szklana pigułka ===== */
+html[data-rt5-theme] body .phone-container .search-bar{
+  background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.12))!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:999px!important;color:#fff!important;
+  min-height:56px!important;padding:0 20px!important;margin-top:14px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(20,4,40,.28)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+html[data-rt5-theme] body .phone-container .search-bar input{
+  background:transparent!important;color:#fff!important;font-size:17px!important;border:none!important;outline:none!important}
+html[data-rt5-theme] body .phone-container .search-bar input::placeholder{color:rgba(255,255,255,.85)!important}
+html[data-rt5-theme] body .phone-container .search-bar .search-icon{color:#fff!important}
+html[data-rt5-theme="light"] body .phone-container .search-bar{
+  background:linear-gradient(155deg,rgba(255,255,255,.8),rgba(255,255,255,.5))!important;color:#2a123f!important}
+html[data-rt5-theme="light"] body .phone-container .search-bar input{color:#2a123f!important}
+html[data-rt5-theme="light"] body .phone-container .search-bar input::placeholder{color:#6b4d86!important}
+
+/* ===== KARTY CZATÓW: wielkie gradienty jak Home/Activity/Settings ===== */
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item,
+html[data-rt5-theme] body .phone-container .directory-item,
+html[data-rt5-theme] body .phone-container .rs-clist-item{
+  border:none!important;border-radius:var(--rt5-card-r)!important;padding:26px 28px!important;
+  margin:0 0 20px!important;min-height:128px!important;box-sizing:border-box!important;
+  box-shadow:0 18px 40px rgba(20,4,40,.35)!important;align-items:center!important;display:flex!important;gap:18px!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item:nth-child(5n+1),
+html[data-rt5-theme] body .phone-container .directory-item:nth-child(5n+1){
+  background:linear-gradient(115deg,#00a8e8 0%,#12cbc4 52%,#5eead4 82%,#86efac 100%)!important;color:#06303a!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item:nth-child(5n+2),
+html[data-rt5-theme] body .phone-container .directory-item:nth-child(5n+2){
+  background:linear-gradient(115deg,#ff4d00 0%,#ff7a00 52%,#ffa200 82%,#ffc400 100%)!important;color:#fff!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item:nth-child(5n+3),
+html[data-rt5-theme] body .phone-container .directory-item:nth-child(5n+3){
+  background:linear-gradient(115deg,#9333ea 0%,#c026d3 38%,#e11d63 72%,#ff4d00 100%)!important;color:#fff!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item:nth-child(5n+4),
+html[data-rt5-theme] body .phone-container .directory-item:nth-child(5n+4){
+  background:linear-gradient(115deg,#009e7e 0%,#00c853 55%,#69f06e 100%)!important;color:#06351f!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item:nth-child(5n),
+html[data-rt5-theme] body .phone-container .directory-item:nth-child(5n){
+  background:linear-gradient(115deg,#2563eb 0%,#7c3aed 55%,#db2777 100%)!important;color:#fff!important}
+html[data-rt5-theme] body .phone-container .contact-item *,
+html[data-rt5-theme] body .phone-container .directory-item *{color:inherit!important}
+html[data-rt5-theme] body .phone-container .contact-details{flex:1!important;min-width:0!important}
+html[data-rt5-theme] body .phone-container .contact-details .contact-meta h4,
+html[data-rt5-theme] body .phone-container .directory-info h3,
+html[data-rt5-theme] body .phone-container .directory-info h4{
+  font-size:29px!important;font-weight:800!important;letter-spacing:-.5px!important;
+  line-height:1.12!important;margin:0 0 6px!important;white-space:normal!important}
+html[data-rt5-theme] body .phone-container .contact-details .last-message,
+html[data-rt5-theme] body .phone-container .directory-info p{
+  font-size:17px!important;line-height:1.35!important;opacity:.94!important;margin:0!important}
+html[data-rt5-theme] body .phone-container .contact-details .msg-time{font-size:14px!important;opacity:.9!important}
+html[data-rt5-theme] body .phone-container .avatar-wrapper{position:relative!important;flex:0 0 auto!important}
+html[data-rt5-theme] body .phone-container .avatar-wrapper>*:first-child,
+html[data-rt5-theme] body .phone-container .chat-avatar,
+html[data-rt5-theme] body .phone-container .profile-avatar{
+  width:64px!important;height:64px!important;flex:0 0 auto!important;border-radius:50%!important;
+  background:linear-gradient(155deg,rgba(255,255,255,.45),rgba(255,255,255,.18))!important;
+  border:3px solid rgba(255,255,255,.85)!important;color:#fff!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  font-size:26px!important;font-weight:800!important;overflow:hidden!important}
+html[data-rt5-theme] body .phone-container .unread-dot{
+  background:#fff!important;border:3px solid rgba(255,255,255,.6)!important;width:18px!important;height:18px!important}
+
+/* ===== USTAWIENIA/PROFIL: te same wielkie karty ===== */
+html[data-rt5-theme] body .phone-container .settings-section,
+html[data-rt5-theme] body .phone-container .settings-group,
+html[data-rt5-theme] body .phone-container .profile-fields{
+  border:none!important;border-radius:var(--rt5-card-r)!important;padding:24px 26px!important;margin:0 0 20px!important;
+  background:linear-gradient(115deg,#9333ea 0%,#c026d3 42%,#e11d63 78%,#ff4d00 100%)!important;color:#fff!important;
+  box-shadow:0 18px 40px rgba(20,4,40,.35)!important}
+html[data-rt5-theme] body .phone-container .settings-section:nth-child(3n+2),
+html[data-rt5-theme] body .phone-container .settings-group:nth-child(3n+2){
+  background:linear-gradient(115deg,#00a8e8 0%,#12cbc4 55%,#86efac 100%)!important;color:#06303a!important}
+html[data-rt5-theme] body .phone-container .settings-section:nth-child(3n),
+html[data-rt5-theme] body .phone-container .settings-group:nth-child(3n){
+  background:linear-gradient(115deg,#ff4d00 0%,#ff7a00 55%,#ffc400 100%)!important;color:#fff!important}
+html[data-rt5-theme] body .phone-container .settings-section *,
+html[data-rt5-theme] body .phone-container .settings-group *,
+html[data-rt5-theme] body .phone-container .profile-fields *{color:inherit!important}
+html[data-rt5-theme] body .phone-container .setting-row{min-height:56px!important;font-size:17px!important;font-weight:650!important}
+html[data-rt5-theme] body .phone-container .settings-section h2,
+html[data-rt5-theme] body .phone-container .settings-section h3,
+html[data-rt5-theme] body .phone-container .settings-group h2,
+html[data-rt5-theme] body .phone-container .settings-group h3{
+  font-size:27px!important;font-weight:800!important;letter-spacing:-.4px!important}
+
+/* ===== SZKŁO: pola i przyciski ===== */
+html[data-rt5-theme] body .phone-container .icon-btn,
+html[data-rt5-theme] body .phone-container .chat-back-btn,
+html[data-rt5-theme] body .phone-container .emoji-btn,
+html[data-rt5-theme] body .phone-container .gif-btn,
+html[data-rt5-theme] body .phone-container .input-action-btn{
+  background:linear-gradient(155deg,rgba(255,255,255,.34),rgba(255,255,255,.14))!important;
+  border:1px solid rgba(255,255,255,.6)!important;border-radius:50%!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(20,4,40,.3)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+html[data-rt5-theme] body .phone-container .auth-submit-btn,
+html[data-rt5-theme] body .phone-container .settings-action-btn,
+html[data-rt5-theme] body .phone-container .send-btn{
+  background:linear-gradient(115deg,#ff2d55 0%,#ff3b30 55%,#ff7a00 100%)!important;color:#fff!important;border:none!important;
+  border-radius:28px!important;min-height:62px!important;font-size:18px!important;font-weight:800!important;
+  box-shadow:0 16px 34px rgba(255,45,85,.45),inset 0 1px 0 rgba(255,255,255,.55)!important}
+
+/* ===== LOGOWANIE ===== */
+html[data-rt5-theme] body .auth-screen{display:block!important;overflow-y:auto!important}
+html[data-rt5-theme] body .auth-screen .auth-content{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  width:100%!important;max-width:100vw!important;margin:0!important;box-sizing:border-box!important;
+  padding:calc(30px + env(safe-area-inset-top,0px)) 22px 40px!important;color:#fff!important;text-align:left!important}
+html[data-rt5-theme="light"] body .auth-screen .auth-content{color:#2a123f!important}
+html[data-rt5-theme] body .auth-screen .auth-title,
+html[data-rt5-theme] body .auth-screen .auth-content h1,
+html[data-rt5-theme] body .auth-screen .auth-content h2{
+  font-size:52px!important;font-weight:800!important;letter-spacing:-1.4px!important;
+  line-height:1.02!important;color:inherit!important;text-align:left!important;margin:6px 0 8px!important}
+html[data-rt5-theme] body .auth-screen .auth-form button:not(.auth-submit-btn){
+  background:linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,.14))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:999px!important;min-height:52px!important;
+  font-size:16px!important;font-weight:750!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+html[data-rt5-theme="light"] body .auth-screen .auth-form button:not(.auth-submit-btn){
+  color:#2a123f!important;background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important}
+html[data-rt5-theme] body .auth-screen .auth-form .auth-submit-btn{
+  background:linear-gradient(115deg,#ff2d55,#ff3b30 55%,#ff7a00)!important;color:#fff!important;
+  border-radius:28px!important;min-height:62px!important;width:100%!important}
+html[data-rt5-theme] body .auth-screen .auth-field input{
+  background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.12))!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:999px!important;color:#fff!important;
+  min-height:60px!important;font-size:17px!important;padding:0 22px!important;box-sizing:border-box!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+html[data-rt5-theme] body .auth-screen .auth-field input::placeholder{color:rgba(255,255,255,.85)!important}
+html[data-rt5-theme] body .modal-content{border-radius:40px!important;padding:28px 26px!important;color:#fff!important;
+  background:linear-gradient(150deg,rgba(88,40,140,.85),rgba(52,18,84,.8))!important;
+  border:1px solid rgba(255,255,255,.4)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);
+  box-shadow:0 24px 60px rgba(10,2,30,.55),inset 0 1px 0 rgba(255,255,255,.45)!important}
+
+/* ===== CZAT ===== */
+html[data-rt5-theme] body .phone-container .messages-list{background:transparent!important;padding:16px 16px 24px!important}
+html[data-rt5-theme] body .phone-container .msg-bubble{
+  border-radius:30px!important;padding:15px 19px!important;font-size:17px!important;line-height:1.4!important;
+  border:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:0 12px 28px rgba(20,4,40,.3),inset 0 1px 0 rgba(255,255,255,.5)!important}
+html[data-rt5-theme] body .phone-container .message-row.me .msg-bubble{
+  background:linear-gradient(120deg,#ff2d55 0%,#ff3b30 52%,#ff7a00 100%)!important;color:#fff!important}
+html[data-rt5-theme] body .phone-container .message-row:not(.me) .msg-bubble{
+  background:linear-gradient(150deg,rgba(255,255,255,.32),rgba(255,255,255,.15))!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+html[data-rt5-theme="light"] body .phone-container .message-row:not(.me) .msg-bubble{
+  color:#2a123f!important;background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(255,255,255,.6))!important}
+html[data-rt5-theme] body .phone-container .chat-input-bar{
+  background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.12))!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:999px!important;color:#fff!important;
+  margin:0 14px calc(12px + env(safe-area-inset-bottom,0px))!important;padding:8px!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+
+/* ===== KAPSUŁA LIQUID GLASS jak RTT Beta: 3 przyciski + Więcej ===== */
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar{
+    position:fixed!important;z-index:900!important;
+    left:14px!important;right:14px!important;width:auto!important;max-width:calc(100vw - 28px)!important;
+    bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;height:78px!important;
+    border:none!important;background:transparent!important;box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    overflow:visible!important;touch-action:none!important;padding:0!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;gap:12px!important}
+  /* szklana kapsuła pod trzema przyciskami (plus stoi osobno) */
+  html[data-rt5-theme] body .phone-container .tab-bar::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;right:90px;border-radius:999px;z-index:0;
+    background:rgba(120,255,170,.28);border:1px solid rgba(255,255,255,.65);
+    -webkit-backdrop-filter:blur(14px) saturate(1.8);
+    backdrop-filter:blur(14px) saturate(1.8);
+    backdrop-filter:url(#rt5-liquid) blur(8px) saturate(1.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 24px rgba(255,255,255,.18),0 18px 42px rgba(0,0,0,.35)}
+  html[data-rt5-theme="light"] body .phone-container .tab-bar::before{
+    background:rgba(255,255,255,.45)}
+  html[data-rt5-theme] body .phone-container .tab-bar .rise-liquid-lens,
+  html[data-rt5-theme] body .phone-container .tab-bar .rt-motion-lens{display:none!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.rt5-hidden-tab{display:none!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item{
+    position:relative;z-index:2;min-width:0!important;flex:1 1 0!important;
+    height:64px!important;border-radius:999px!important;color:#fff!important;background:transparent!important;
+    border:none!important;padding:4px 2px!important;margin:7px 0!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+    transition:transform .15s ease,opacity .15s ease}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item:first-of-type{margin-left:7px!important}
+  html[data-rt5-theme="light"] body .phone-container .tab-bar .tab-item{color:#2a123f!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item .tab-icon{
+    font-size:20px!important;line-height:1!important;width:22px!important;height:22px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item .tab-icon svg{width:21px!important;height:21px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item .tab-label{
+    font-size:13px!important;font-weight:700!important;letter-spacing:0!important;line-height:1.1!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.active:not(.tab-plus){
+    color:#fff!important;background:transparent!important}
+  /* plus: osobny okrągły szklany przycisk jak search w becie */
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus{
+    flex:0 0 78px!important;width:78px!important;height:78px!important;margin:0!important;
+    background:transparent!important;border:none!important;padding:0!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus .tab-plus-circle{
+    width:78px!important;height:78px!important;border-radius:50%!important;color:#fff!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    font-size:34px!important;font-weight:700!important;line-height:1!important;
+    background:rgba(255,45,160,.35)!important;
+    border:1px solid rgba(255,255,255,.65)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 18px 42px rgba(0,0,0,.35)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(1.8);
+    backdrop-filter:blur(14px) saturate(1.8);
+    backdrop-filter:url(#rt5-liquid) blur(8px) saturate(1.8);
+    transition:transform .15s ease}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus:active .tab-plus-circle{transform:scale(.93)}
+  /* czerwony wskaźnik jak w becie */
+  .rt5-indicator{position:absolute;left:0;top:7px;height:64px;z-index:1;pointer-events:none;border-radius:999px;
+    background:linear-gradient(120deg,rgba(255,45,70,.85),rgba(255,110,60,.75));
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 22px rgba(255,45,70,.45);
+    will-change:transform,width;transform-origin:center center}
+  .rt5-indicator.rt5-spring{transition:transform .55s cubic-bezier(.2,1.6,.3,1),width .55s cubic-bezier(.2,1.6,.3,1)}
+  /* szklane menu Więcej */
+  .rt5-more-menu{position:fixed;z-index:950;left:14px;right:104px;
+    bottom:calc(106px + env(safe-area-inset-bottom,0px));
+    border-radius:36px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    background:rgba(90,40,160,.32);border:1px solid rgba(255,255,255,.65);
+    -webkit-backdrop-filter:blur(16px) saturate(1.8);
+    backdrop-filter:blur(16px) saturate(1.8);
+    backdrop-filter:url(#rt5-liquid) blur(8px) saturate(1.8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -12px 24px rgba(255,255,255,.16),0 24px 54px rgba(0,0,0,.42);
+    opacity:0;transform:translateY(26px) scale(.86);transform-origin:78% 100%;
+    pointer-events:none;visibility:hidden;
+    transition:opacity .32s ease,transform .5s cubic-bezier(.2,1.6,.3,1),visibility 0s .5s}
+  .rt5-more-menu.rt5-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;visibility:visible;
+    transition:opacity .28s ease,transform .55s cubic-bezier(.2,1.6,.3,1)}
+  .rt5-more-item{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.5);
+    background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.14));
+    color:#fff;border-radius:999px;padding:13px 16px;font:700 15px system-ui,sans-serif;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65);text-align:left;min-width:0}
+  .rt5-more-item:active{transform:scale(.95)}
+  .rt5-more-item.rt5-current{background:linear-gradient(120deg,rgba(255,45,70,.85),rgba(255,110,60,.75))}
+  .rt5-more-item .tab-icon{flex:0 0 auto;display:flex}
+  .rt5-more-item .tab-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Przełącznik motywu w ustawieniach */
+.rt5-theme-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 2px}
+.rt5-theme-label{font:700 17px system-ui,sans-serif;color:inherit}
+.rt5-theme-switch{position:relative;display:inline-block;width:58px;height:34px;flex:0 0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt5-theme-switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.rt5-theme-track{position:absolute;inset:0;border-radius:999px;transition:background .25s ease;
+  background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(220,225,250,.6));border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 3px rgba(60,30,110,.3),0 5px 16px rgba(20,4,40,.25)}
+.rt5-theme-track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(155deg,#fff,#e8ecff);box-shadow:0 2px 8px rgba(60,40,110,.4);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.rt5-theme-switch input:checked + .rt5-theme-track{background:linear-gradient(120deg,#7b2ff7,#ff2d55);border-color:rgba(255,255,255,.6)}
+.rt5-theme-switch input:checked + .rt5-theme-track::after{transform:translateX(24px)}
+.rt5-version-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 2px;font:700 17px system-ui,sans-serif}
+.rt5-version-value{opacity:.85}
+/* AI ukryte wszędzie poza notatnikiem */
+#rt-ai-floating{display:none!important}
+body.rt5-notes-open #rt-ai-floating{display:block!important}
+html[data-rt5-theme] body .phone-container .tab-header .logo-header,
+html[data-rt5-theme] body .phone-container .tab-header::before,
+html[data-rt5-theme] body .phone-container .tab-header::after{
+  background:transparent!important;border:none!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== ANIMACJA PRZEWIJANIA LISTY CZATÓW (rt-5-scroll-anim.js) ===== */
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item.rt5-pre{
+  opacity:0!important;transform:translate3d(0,38px,0) scale(.955)!important;
+  transition:none!important;will-change:transform,opacity}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item.rt5-pre.rt5-in{
+  opacity:1!important;transform:translate3d(0,0,0) scale(1)!important;
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,1.35,.3,1)!important}
+html[data-rt5-theme] body .phone-container .contacts-list .contact-item.rt5-settle{
+  transition:transform .5s cubic-bezier(.2,1.6,.3,1)!important}
+@media (prefers-reduced-motion:reduce){
+  html[data-rt5-theme] body .phone-container .contacts-list .contact-item.rt5-pre{
+    opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ===== v506: czerwony wskaźnik, plus w ekranie, ciemne modale ===== */
+html[data-rt5-theme] body .rt-start{background:radial-gradient(120% 90% at 18% 8%,rgba(255,45,120,.55),transparent 55%),radial-gradient(110% 90% at 88% 18%,rgba(123,47,247,.6),transparent 60%),linear-gradient(160deg,#2a0a3a,#160424 70%)!important}
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar::before{
+    right:76px!important;background:rgba(70,20,110,.38)!important}
+  html[data-rt5-theme="light"] body .phone-container .tab-bar::before{background:rgba(90,40,160,.30)!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item,
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.active,
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item:hover,
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item:active{
+    background:transparent!important;background-image:none!important;box-shadow:none!important;border:none!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .rise-liquid-lens,
+  html[data-rt5-theme] body .phone-container .tab-bar .rt-motion-lens,
+  html[data-rt5-theme] body .phone-container .tab-bar [class*="lens"]{display:none!important;opacity:0!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .rt5-indicator{
+    background:linear-gradient(120deg,rgba(255,45,70,.92),rgba(255,110,60,.85))!important;
+    border:1px solid rgba(255,255,255,.75)!important;z-index:1!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 22px rgba(255,45,70,.5)!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus{
+    flex:0 0 64px!important;width:64px!important;height:64px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus .tab-plus-circle{
+    width:64px!important;height:64px!important;font-size:30px!important}
+  .rt5-more-menu{right:90px!important}
+}
+/* Ciemne szklane modale, arkusze, menu, dialogi — żadnej bieli */
+html[data-rt5-theme] body .rs-sheet,
+html[data-rt5-theme] body .rise-panel-backdrop,
+html[data-rt5-theme] body [class*="modal-backdrop"],
+html[data-rt5-theme] body [class*="overlay"]{
+  background:rgba(16,4,36,.72)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.5);backdrop-filter:blur(10px) saturate(1.5)}
+html[data-rt5-theme] body .rs-sheet-box,
+html[data-rt5-theme] body .modal-content,
+html[data-rt5-theme] body .rs-community-dialog,
+html[data-rt5-theme] body [class*="modal"] [class*="content"],
+html[data-rt5-theme] body dialog{
+  background:radial-gradient(120% 80% at 15% 0%,rgba(255,45,120,.38),transparent 55%),radial-gradient(110% 80% at 90% 10%,rgba(123,47,247,.45),transparent 60%),linear-gradient(165deg,rgba(58,16,92,.96),rgba(24,6,48,.97))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;
+  border-radius:36px 36px 0 0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 -18px 54px rgba(0,0,0,.5)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+html[data-rt5-theme] body .rs-sheet-head,
+html[data-rt5-theme] body .rs-sheet-head b,
+html[data-rt5-theme] body .rs-community-title,
+html[data-rt5-theme] body .modal-content h1,
+html[data-rt5-theme] body .modal-content h2,
+html[data-rt5-theme] body .modal-content h3{color:#fff!important}
+html[data-rt5-theme] body .rs-sheet-msg{color:#ffd9a8!important}
+html[data-rt5-theme] body .rs-x,
+html[data-rt5-theme] body .rs-community-close{
+  background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.14))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.7);backdrop-filter:blur(12px) saturate(1.7)}
+html[data-rt5-theme] body .rs-plus-opt,
+html[data-rt5-theme] body .rs-share-opt,
+html[data-rt5-theme] body .rs-sheet button:not(.rs-x),
+html[data-rt5-theme] body .modal-content button{
+  background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.12))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:26px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(1){background:linear-gradient(120deg,rgba(0,201,255,.75),rgba(0,230,160,.65))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(2){background:linear-gradient(120deg,rgba(255,122,0,.8),rgba(255,196,0,.7))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(3){background:linear-gradient(120deg,rgba(150,60,255,.8),rgba(255,45,90,.7))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(4){background:linear-gradient(120deg,rgba(0,200,120,.75),rgba(0,220,200,.6))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(5){background:linear-gradient(120deg,rgba(255,45,70,.85),rgba(255,110,60,.75))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(6){background:linear-gradient(120deg,rgba(60,120,255,.8),rgba(150,60,255,.7))!important}
+html[data-rt5-theme] body .rs-sheet .rs-plus-menu .rs-plus-opt:nth-child(7){background:linear-gradient(120deg,rgba(255,45,160,.8),rgba(255,140,0,.7))!important}
+html[data-rt5-theme] body .rs-plus-opt b,
+html[data-rt5-theme] body .rs-plus-opt small,
+html[data-rt5-theme] body .rs-share-opt b,
+html[data-rt5-theme] body .rs-share-opt small{color:#fff!important}
+html[data-rt5-theme] body .rs-plus-opt small,
+html[data-rt5-theme] body .rs-share-opt small{opacity:.85}
+html[data-rt5-theme] body .rs-sheet input,
+html[data-rt5-theme] body .rs-sheet textarea,
+html[data-rt5-theme] body .rs-sheet select,
+html[data-rt5-theme] body .modal-content input,
+html[data-rt5-theme] body .modal-content textarea,
+html[data-rt5-theme] body .modal-content select{
+  background:rgba(255,255,255,.16)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:18px!important}
+html[data-rt5-theme] body .rs-sheet input::placeholder,
+html[data-rt5-theme] body .rs-sheet textarea::placeholder{color:rgba(255,255,255,.7)!important}
+html[data-rt5-theme] body .rs-sheet .rs-agent{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:22px!important}
+html[data-rt5-theme] body .rs-sheet label,
+html[data-rt5-theme] body .rs-sheet p,
+html[data-rt5-theme] body .rs-sheet small,
+html[data-rt5-theme] body .modal-content p,
+html[data-rt5-theme] body .modal-content label{color:rgba(255,255,255,.92)!important}
+
+/* ===== v5.2: na pasku dokładnie Czaty, Osoby, Więcej (+ osobny plus).
+   Zakładki za plusem (Wideo, Muzyka, Gry, Opcje) nigdy nie wracają na pasek;
+   Profil przed plusem chowa rt-5-liquid-drag.js (keepTabs, inline !important). ===== */
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus ~ .tab-item:not(.tab-plus):not(.rt5-more-btn){
+    display:none!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.rt5-hidden-tab{
+    display:none!important}
+}
+
+/* ===== v5.3: kapsuła nie zasłania treści =====
+   Mniejsza kapsuła (68px, 12px od dołu + safe-area) i zapas miejsca
+   pod nią: pole pisania, opis wideo i treść list są nad paskiem. */
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar{
+    height:68px!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body .phone-container .tab-bar::before{right:72px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item{height:56px!important;margin:6px 0!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item:first-of-type{margin-left:6px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .rt5-indicator{height:56px!important;top:6px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus{
+    flex:0 0 60px!important;width:60px!important;height:60px!important;margin:0!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus .tab-plus-circle{
+    width:60px!important;height:60px!important;font-size:28px!important}
+  .rt5-more-menu{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;right:86px!important}
+  /* treść ekranów kończy się nad kapsułą */
+  html[data-rt5-theme] body .phone-container .screen-content,
+  html[data-rt5-theme] body .phone-container .tab-view{
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+  html[data-rt5-theme] body .phone-container .contacts-list,
+  html[data-rt5-theme] body .phone-container .directory-list,
+  html[data-rt5-theme] body .phone-container .settings-content,
+  html[data-rt5-theme] body .phone-container .profile-content{
+    padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+  /* rozmowa: pole pisania w całości nad kapsułą */
+  html[data-rt5-theme] body .phone-container .chat-window{
+    padding-bottom:0!important}
+  html[data-rt5-theme] body .phone-container .chat-input-bar{
+    margin:0 14px calc(92px + env(safe-area-inset-bottom,0px))!important;
+    position:relative!important;z-index:5!important;flex:0 0 auto!important}
+  html[data-rt5-theme] body .phone-container .messages-list{
+    padding-bottom:18px!important}
+  /* wideo: opis, autor i przyciski nad kapsułą */
+  html[data-rt5-theme] body .rs-meta{
+    bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+    padding-bottom:0!important}
+  html[data-rt5-theme] body .rs-video-progress{
+    bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body .rs-plus{
+    bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+  /* ikonka AI w notatniku: nad polem pisania i kapsułą, nie na plusie */
+  body.rt5-notes-open #rt-ai-floating{
+    left:auto!important;right:16px!important;top:auto!important;
+    bottom:calc(188px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:767px){
+  body.rt5-notes-open #rt-ai-floating{display:block!important;z-index:960!important}
+}
+
+/* ===== v5.4: kapsuła tylko na głównych ekranach =====
+   W konwersacji, notatniku i widokach podrzędnych (body.rt5-subscreen,
+   ustawiane przez rt-5-liquid-drag.js) kapsuła i plus znikają całkowicie,
+   a treść odzyskuje miejsce na dole. */
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar{
+    transition:opacity .38s ease,transform .5s cubic-bezier(.2,1.35,.3,1),visibility 0s}
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .tab-bar{
+    opacity:0!important;transform:translateY(140%) scale(.9)!important;
+    pointer-events:none!important;visibility:hidden!important;
+    transition:opacity .3s ease,transform .45s cubic-bezier(.4,0,.6,1),visibility 0s .45s}
+  html[data-rt5-theme] body.rt5-subscreen .rt5-more-menu{
+    opacity:0!important;pointer-events:none!important;visibility:hidden!important}
+  /* treść odzyskuje dół ekranu */
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .screen-content,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .tab-view{
+    padding-bottom:env(safe-area-inset-bottom,0px)!important}
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .contacts-list,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .directory-list,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .settings-content,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .profile-content{
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+  /* pole pisania przy dolnej krawędzi, bez marginesu pod kapsułę */
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .chat-input-bar{
+    margin:0 14px calc(12px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body.rt5-subscreen .rs-meta{
+    bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body.rt5-subscreen .rs-video-progress{
+    bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body.rt5-subscreen .rs-plus{
+    bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+  body.rt5-subscreen.rt5-notes-open #rt-ai-floating{
+    bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-rt5-theme] body .phone-container .tab-bar{transition:none!important}}
+
+/* ===== v5.5: nic nie przycięte, karty bez grubych ramek =====
+   Kapsuła jako siatka 1fr 1fr 1fr 60px: trzy równe przyciski i plus
+   zawsze w całości w ekranie. Ukryte zakładki wypadają z układu
+   (absolute + zerowy rozmiar), więc nie przesuwają Więcej ani plusa. */
+html[data-rt5-theme],html[data-rt5-theme] body{max-width:100vw!important;overflow-x:hidden!important}
+html[data-rt5-theme] body .phone-container{max-width:100vw!important;box-sizing:border-box!important}
+@media (max-width:767px){
+  html[data-rt5-theme] body .phone-container .tab-bar{
+    left:12px!important;right:12px!important;width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;
+    display:grid!important;grid-template-columns:1fr 1fr 1fr 60px!important;gap:10px!important;
+    align-items:center!important;justify-items:stretch!important;box-sizing:border-box!important}
+  html[data-rt5-theme] body .phone-container .tab-bar::before{left:0!important;right:70px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item{
+    width:auto!important;min-width:0!important;max-width:none!important;margin:6px 0!important;
+    box-sizing:border-box!important;overflow:hidden!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item:first-of-type{margin-left:6px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.rt5-more-btn{margin-right:6px!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus{
+    width:60px!important;height:60px!important;margin:0!important;justify-self:end!important}
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.rt5-hidden-tab,
+  html[data-rt5-theme] body .phone-container .tab-bar .tab-item.tab-plus ~ .tab-item:not(.tab-plus):not(.rt5-more-btn){
+    display:none!important;position:absolute!important;width:0!important;height:0!important;
+    min-width:0!important;margin:0!important;padding:0!important;visibility:hidden!important;pointer-events:none!important}
+  .rt5-more-menu{left:12px!important;right:82px!important;max-width:calc(100vw - 94px)!important;box-sizing:border-box!important}
+
+  /* Lista czatów: jeden zapas pod kapsułą, bez podwójnego paddingu.
+     Karty w całości, cienka jasna krawędź szkła, bez grubych ramek. */
+  html[data-rt5-theme] body .phone-container .screen-content,
+  html[data-rt5-theme] body .phone-container .tab-view{
+    padding-bottom:0!important;height:100%!important;max-height:100%!important;box-sizing:border-box!important}
+  html[data-rt5-theme] body .phone-container .chats-tab,
+  html[data-rt5-theme] body .phone-container .contacts-tab,
+  html[data-rt5-theme] body .phone-container .settings-tab,
+  html[data-rt5-theme] body .phone-container .profile-tab{
+    display:flex!important;flex-direction:column!important;min-height:0!important}
+  html[data-rt5-theme] body .phone-container .contacts-list,
+  html[data-rt5-theme] body .phone-container .directory-list,
+  html[data-rt5-theme] body .phone-container .settings-content,
+  html[data-rt5-theme] body .phone-container .profile-content{
+    flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;
+    padding:14px 18px calc(94px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .contacts-list,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .directory-list,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .settings-content,
+  html[data-rt5-theme] body.rt5-subscreen .phone-container .profile-content{
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+  html[data-rt5-theme] body .phone-container .contacts-list .contact-item,
+  html[data-rt5-theme] body .phone-container .directory-item,
+  html[data-rt5-theme] body .phone-container .rs-clist-item{
+    border:1px solid rgba(255,255,255,.55)!important;outline:none!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px rgba(20,4,40,.28)!important;
+    background-clip:padding-box!important;width:auto!important;max-width:100%!important}
+  html[data-rt5-theme] body .phone-container .contacts-list .contact-item:last-child,
+  html[data-rt5-theme] body .phone-container .directory-item:last-child{margin-bottom:0!important}
+  html[data-rt5-theme] body .phone-container .avatar-wrapper>*:first-child,
+  html[data-rt5-theme] body .phone-container .chat-avatar,
+  html[data-rt5-theme] body .phone-container .profile-avatar{
+    border:1.5px solid rgba(255,255,255,.8)!important}
+
+  /* Ustawienia: zaokrąglony szklany nagłówek i karty, równe marginesy 18px */
+  html[data-rt5-theme] body .phone-container .settings-tab .tab-header,
+  html[data-rt5-theme] body .phone-container .settings-header,
+  html[data-rt5-theme] body .phone-container .settings-logo-container{
+    margin:calc(14px + env(safe-area-inset-top,0px)) 18px 4px!important;
+    padding:26px 26px 22px!important;border-radius:40px!important;box-sizing:border-box!important;
+    background:linear-gradient(150deg,rgba(255,255,255,.30),rgba(255,255,255,.12))!important;
+    border:1px solid rgba(255,255,255,.55)!important;outline:none!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 34px rgba(20,4,40,.30)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(1.7)!important;backdrop-filter:blur(16px) saturate(1.7)!important;
+    overflow:hidden!important}
+  html[data-rt5-theme] body .phone-container .settings-section,
+  html[data-rt5-theme] body .phone-container .settings-group,
+  html[data-rt5-theme] body .phone-container .profile-fields{
+    border:1px solid rgba(255,255,255,.55)!important;outline:none!important;border-radius:40px!important;
+    margin:0 0 20px!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 26px rgba(20,4,40,.28)!important;
+    background-clip:padding-box!important;overflow:hidden!important}
+  html[data-rt5-theme] body .phone-container .settings-content>*:last-child{margin-bottom:0!important}
+}
+
+/* ===== v5.6: szkło RTT na WSZYSTKICH ekranach pobocznych =====
+   PIN/blokada/dialogi inline oznacza rt-5-glass-sweep.js klasami
+   rt5-glass-*; tu też wszystkie znane klasy modalów/arkuszy/formularzy
+   bundla i runtime. Zero bieli, zero płaskich szarych paneli. */
+html[data-rt5-theme] body .rt5-glass-overlay,
+html[data-rt5-theme] body .modal-overlay,
+html[data-rt5-theme] body .rs-community-modal,
+html[data-rt5-theme] body .update-modal{
+  background:radial-gradient(90% 42% at 8% 4%,rgba(255,45,120,.55),transparent 62%),radial-gradient(80% 40% at 96% 2%,rgba(88,28,160,.75),transparent 64%),radial-gradient(90% 45% at 50% 108%,rgba(214,40,90,.55),transparent 66%),linear-gradient(168deg,rgba(42,10,58,.94),rgba(27,5,48,.96))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);color:#fff!important}
+html[data-rt5-theme] body .rt5-glass-card,
+html[data-rt5-theme] body .modal-content,
+html[data-rt5-theme] body .rs-community-dialog,
+html[data-rt5-theme] body .rs-sheet-box,
+html[data-rt5-theme] body .rs-csheet,
+html[data-rt5-theme] body .rs-menu,
+html[data-rt5-theme] body .rise-panel,
+html[data-rt5-theme] body .gif-picker-popup,
+html[data-rt5-theme] body .emoji-picker-popup,
+html[data-rt5-theme] body .auth-content,
+html[data-rt5-theme] body [role="dialog"],
+html[data-rt5-theme] body dialog{
+  background:radial-gradient(120% 80% at 15% 0%,rgba(255,45,120,.42),transparent 55%),radial-gradient(110% 80% at 90% 10%,rgba(123,47,247,.5),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 45%,rgba(58,16,92,.55))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:36px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18),0 24px 60px rgba(10,0,30,.55)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-glass-card h1,html[data-rt5-theme] body .rt5-glass-card h2,
+html[data-rt5-theme] body .rt5-glass-card h3,html[data-rt5-theme] body .modal-content h1,
+html[data-rt5-theme] body .modal-content h2,html[data-rt5-theme] body .modal-content h3,
+html[data-rt5-theme] body .auth-title{color:#fff!important}
+html[data-rt5-theme] body .rt5-glass-card p,html[data-rt5-theme] body .rt5-glass-card label,
+html[data-rt5-theme] body .rt5-glass-card small,html[data-rt5-theme] body .modal-content p,
+html[data-rt5-theme] body .modal-content label,html[data-rt5-theme] body .auth-subtitle{
+  color:rgba(255,255,255,.88)!important}
+html[data-rt5-theme] body .rt5-glass-input,
+html[data-rt5-theme] body .modal-content input,html[data-rt5-theme] body .modal-content textarea,
+html[data-rt5-theme] body .modal-content select,html[data-rt5-theme] body .auth-field input,
+html[data-rt5-theme] body .rise-input,html[data-rt5-theme] body .rs-cinput,
+html[data-rt5-theme] body .rs-search-input,html[data-rt5-theme] body .input-field-wrapper,
+html[data-rt5-theme] body .settings-select{
+  background:linear-gradient(155deg,rgba(20,4,40,.55),rgba(255,255,255,.12))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:20px!important;outline:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 2px 10px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7)}
+html[data-rt5-theme] body .rt5-glass-input:focus,html[data-rt5-theme] body .auth-field input:focus{
+  border-color:rgba(255,255,255,.9)!important;box-shadow:0 0 0 3px rgba(255,45,120,.35),inset 0 1px 0 rgba(255,255,255,.4)!important}
+html[data-rt5-theme] body .rt5-glass-input::placeholder{color:rgba(255,255,255,.65)!important}
+html[data-rt5-theme] body .rt5-glass-btn,
+html[data-rt5-theme] body .modal-content button,html[data-rt5-theme] body .rise-btn,
+html[data-rt5-theme] body .rs-cbtn,html[data-rt5-theme] body .settings-action-btn,
+html[data-rt5-theme] body .auth-toggle button{
+  background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:22px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-glass-primary,
+html[data-rt5-theme] body .auth-submit-btn{
+  background:linear-gradient(135deg,rgba(0,230,160,.9),rgba(0,160,110,.82) 55%,rgba(0,120,90,.85))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.65)!important;border-radius:22px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 32px rgba(0,200,140,.4)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-glass-key{
+  background:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,.12))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.6)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 24px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-glass-btn:active,html[data-rt5-theme] body .rt5-glass-primary:active,
+html[data-rt5-theme] body .rt5-glass-key:active{transform:scale(.96)}
+/* arkusze dolne: szkło, zaokrąglenie tylko u góry */
+html[data-rt5-theme] body .rs-sheet-box,html[data-rt5-theme] body .rs-csheet{border-radius:36px 36px 0 0!important}
+/* karty ustawień/profilu/sekcji i alerty/toasty */
+html[data-rt5-theme] body .settings-group,html[data-rt5-theme] body .settings-section,
+html[data-rt5-theme] body .rise-card,html[data-rt5-theme] body .rs-card,
+html[data-rt5-theme] body .rs-prof-card,html[data-rt5-theme] body .rise-sec-card,
+html[data-rt5-theme] body .rs-textcard{
+  background:linear-gradient(155deg,rgba(255,255,255,.24),rgba(255,255,255,.1))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:32px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 38px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7)}
+html[data-rt5-theme] body .rise-toast,html[data-rt5-theme] body .auth-alert{
+  background:linear-gradient(140deg,rgba(255,45,90,.85),rgba(150,60,255,.8))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.6)!important;border-radius:24px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 38px rgba(10,0,30,.45)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+html[data-rt5-theme] body .modal-header,html[data-rt5-theme] body .rise-panel-head,
+html[data-rt5-theme] body .rs-sheet-head{background:transparent!important;color:#fff!important;border:none!important}
+html[data-rt5-theme] body .modal-list,html[data-rt5-theme] body .modal-search{background:transparent!important}
+/* jasny motyw: szkło jasne, ale dalej szkło (nie płaska biel) */
+html[data-rt5-theme="light"] body .rt5-glass-card,html[data-rt5-theme="light"] body .modal-content,
+html[data-rt5-theme="light"] body .auth-content,html[data-rt5-theme="light"] body .settings-group,
+html[data-rt5-theme="light"] body .rise-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,240,248,.45))!important;color:#2a123f!important;
+  border:1px solid rgba(255,255,255,.85)!important}
+html[data-rt5-theme="light"] body .rt5-glass-card h3,html[data-rt5-theme="light"] body .rt5-glass-card p,
+html[data-rt5-theme="light"] body .modal-content h3,html[data-rt5-theme="light"] body .auth-title{color:#2a123f!important}
+html[data-rt5-theme="light"] body .rt5-glass-input,html[data-rt5-theme="light"] body .auth-field input{
+  background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(255,255,255,.45))!important;color:#2a123f!important}
+html[data-rt5-theme="light"] body .rt5-glass-btn{color:#2a123f!important}
+
+/* ===== v5.6: Agent RT (dawny RTcode) — część RT, szkło RTT ===== */
+html[data-rt5-theme] body .rt5-agent-screen,
+html[data-rt5-theme] body .phone-container .chat-window{
+  background:radial-gradient(90% 42% at 8% 4%,rgba(255,45,120,.7),transparent 62%),radial-gradient(80% 40% at 96% 2%,rgba(88,28,160,.85),transparent 64%),radial-gradient(90% 45% at 50% 108%,rgba(214,40,90,.6),transparent 66%),linear-gradient(168deg,#34104f,#4a1458 35%,#571233)!important;
+  color:#fff!important}
+html[data-rt5-theme] body .rt5-agent-screen button,
+html[data-rt5-theme] body .chat-header button{
+  background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:20px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 24px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-agent-tab{border-radius:999px!important;font-weight:700!important}
+html[data-rt5-theme] body .rt5-agent-screen .msg-bubble,
+html[data-rt5-theme] body .rt5-agent-bubble,
+html[data-rt5-theme] body .phone-container .message-row.msg-them .msg-bubble,
+html[data-rt5-theme] body .phone-container .message-row:not(.msg-me) .msg-bubble{
+  background:linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,.13))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:30px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 32px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+html[data-rt5-theme] body .phone-container .message-row.msg-me .msg-bubble{
+  background:linear-gradient(120deg,#ff2d55,#ff3b30 52%,#ff7a00)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:30px!important}
+html[data-rt5-theme] body .rt5-agent-screen .msg-bubble *,
+html[data-rt5-theme] body .rt5-agent-bubble *{color:#fff!important}
+html[data-rt5-theme] body .rt5-agent-inputbar,
+html[data-rt5-theme] body .phone-container .chat-input-bar{
+  background:linear-gradient(155deg,rgba(255,255,255,.3),rgba(255,255,255,.13))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important;border-radius:32px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 32px rgba(10,0,30,.35)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8)}
+html[data-rt5-theme] body .rt5-agent-inputbar input,
+html[data-rt5-theme] body .rt5-agent-inputbar textarea,
+html[data-rt5-theme] body .phone-container .chat-input-bar input,
+html[data-rt5-theme] body .phone-container .message-input{
+  background:transparent!important;color:#fff!important;border:none!important;outline:none!important}
+html[data-rt5-theme] body .rt5-agent-inputbar input::placeholder,
+html[data-rt5-theme] body .phone-container .message-input::placeholder{color:rgba(255,255,255,.75)!important}
+html[data-rt5-theme] body .rt5-pdf-btn{
+  display:block;margin-top:14px;padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:800;
+  background:linear-gradient(135deg,rgba(0,230,160,.92),rgba(0,150,105,.88))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 12px 28px rgba(0,200,140,.4)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8)}
+/* panel AI w notatniku też szkło, nie biel */
+html[data-rt5-theme] body #rt-ai-floating .rt-ai-panel{
+  background:radial-gradient(120% 80% at 15% 0%,rgba(255,45,120,.42),transparent 55%),linear-gradient(160deg,rgba(58,16,92,.94),rgba(24,6,48,.96))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:32px!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8)}
+html[data-rt5-theme] body #rt-ai-floating .rt-ai-messages>div{
+  background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(255,255,255,.12))!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.45)!important;border-radius:22px!important}
+html[data-rt5-theme] body #rt-ai-floating textarea{
+  background:rgba(20,4,40,.5)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.5)!important;border-radius:18px!important}
+html[data-rt5-theme="light"] body .rt5-agent-screen{
+  background:radial-gradient(90% 42% at 8% 4%,rgba(255,120,180,.6),transparent 62%),linear-gradient(168deg,#fff1f6,#f3e8ff 45%,#e0f2fe)!important;color:#2a123f!important}
+html[data-rt5-theme="light"] body .rt5-agent-bubble,
+html[data-rt5-theme="light"] body .phone-container .message-row.msg-them .msg-bubble{color:#2a123f!important}
+html[data-rt5-theme="light"] body .rt5-agent-bubble *{color:#2a123f!important}
+html[data-rt5-theme] body .rt5-agent-head{background:transparent!important;border:none!important;box-shadow:none!important}
+html[data-rt5-theme] body .rt5-agent-screen .rt5-glass-input{background:transparent!important;border:none!important;box-shadow:none!important}
+
+/* ===== v5.6: przełącznik RT | code na górze, szklana kapsuła ===== */
+#rt5-mode-switch{
+  position:fixed;z-index:950;top:calc(12px + env(safe-area-inset-top,0px));left:50%;
+  transform:translateX(-50%);display:flex;align-items:center;gap:0;
+  width:196px;height:52px;padding:5px;box-sizing:border-box;border-radius:999px;
+  background:rgba(90,30,140,.42);border:1px solid rgba(255,255,255,.65);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -10px 22px rgba(255,255,255,.16),0 16px 38px rgba(10,0,30,.4);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#rt5-mode-switch .rt5-mode-indicator{
+  position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:42px;border-radius:999px;z-index:0;
+  background:linear-gradient(120deg,rgba(255,45,70,.94),rgba(255,110,60,.88));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 22px rgba(255,45,70,.5);
+  transition:transform .5s cubic-bezier(.2,1.45,.3,1)}
+#rt5-mode-switch.code .rt5-mode-indicator{transform:translateX(100%)}
+#rt5-mode-switch .rt5-mode-btn{
+  position:relative;z-index:1;flex:1 1 0;height:42px;border:none!important;background:transparent!important;
+  color:rgba(255,255,255,.85)!important;font-size:16px;font-weight:800;cursor:pointer;border-radius:999px;
+  box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;transition:color .25s ease,transform .15s ease}
+#rt5-mode-switch .rt5-mode-btn.active{color:#fff!important}
+#rt5-mode-switch .rt5-mode-btn:active{transform:scale(.96)}
+html[data-rt5-theme="light"] #rt5-mode-switch{background:rgba(255,255,255,.5)}
+html[data-rt5-theme="light"] #rt5-mode-switch .rt5-mode-btn{color:#553a6e!important}
+html[data-rt5-theme="light"] #rt5-mode-switch .rt5-mode-btn.active{color:#fff!important}
+/* rozrzucone przyciski AI z góry ukryte — zostaje tylko przełącznik RT | code */
+html[data-rt5-theme] body .ai-helper-btn,
+html[data-rt5-theme] body .chat-header .ai-menu-item{display:none!important}
+body:not(.rt5-code-mode):not(.rt5-notes-open) #rt-ai-floating{display:none!important}
+/* w trybie code na górze tylko przełącznik RT | code — zakładki Rozmowa/Agent schowane */
+body.rt5-code-mode .rt5-agent-tabs{display:none!important}
+body.rt5-code-mode .rt5-agent-screen{padding-top:calc(76px + env(safe-area-inset-top,0px))!important;box-sizing:border-box!important}
+
+/* RT 5.7 — widok code (RTcode w RT), świetliste szkło RTT */
+#rt5-code-view{position:fixed;inset:0;z-index:940;display:none;flex-direction:column;
+  padding:calc(76px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 70% at 15% 0%,rgba(255,45,120,.5),transparent 60%),
+  radial-gradient(110% 70% at 90% 20%,rgba(124,58,237,.55),transparent 60%),
+  linear-gradient(160deg,#2a0a3a,#1b0530 55%,#12021f)}
+#rt5-code-view.open{display:flex;animation:rt5c-in .45s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes rt5c-in{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+.rt5c-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.rt5c-title{font-size:26px;font-weight:800;line-height:1}
+.rt5c-title small{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.7);margin-top:3px}
+.rt5c-models{display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(10px) saturate(1.7)}
+.rt5c-models button{border:none;background:transparent;color:rgba(255,255,255,.85);font-weight:700;
+  font-size:13px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.rt5c-models button.active{background:linear-gradient(120deg,rgba(255,45,70,.94),rgba(255,110,60,.88));color:#fff}
+.rt5c-tools{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.rt5c-tools button{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;
+  backdrop-filter:blur(10px) saturate(1.7)}
+.rt5c-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.rt5c-empty{margin:auto;text-align:center;color:rgba(255,255,255,.75);font-size:15px;max-width:300px;line-height:1.5}
+.rt5c-msg{max-width:88%;padding:13px 16px;border-radius:26px;border:1px solid rgba(255,255,255,.45);
+  backdrop-filter:blur(12px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.rt5c-msg p{margin:0;white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.45}
+.rt5c-msg.me{align-self:flex-end;background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(255,45,120,.8))}
+.rt5c-msg.agent{align-self:flex-start;background:rgba(255,255,255,.13)}
+.rt5c-msg pre{margin:0;white-space:pre-wrap;word-break:break-word;font-size:12.5px;max-height:240px;overflow:auto}
+.rt5c-out{margin-top:8px!important;color:#7dffcb;font-size:13px!important}
+.rt5c-dl{margin-top:10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(0,180,90,.85),rgba(120,220,60,.8));color:#fff;font-weight:800;padding:10px 16px}
+.rt5c-form{display:flex;gap:10px;align-items:flex-end}
+#rt5c-input{flex:1;resize:none;max-height:120px;border-radius:26px;padding:15px 18px;font-size:16px;color:#fff;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.45);outline:none;
+  backdrop-filter:blur(12px) saturate(1.7);font-family:inherit}
+#rt5c-input::placeholder{color:rgba(255,255,255,.6)}
+.rt5c-send{flex:0 0 54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.6);cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,45,70,.9),rgba(255,110,60,.85));color:#fff;font-size:22px;font-weight:800}
+body.rt5-code-mode .tab-bar,body.rt5-code-mode .tab-plus{display:none!important}
+
+/* RT 5.8 — pełny widok code */
+.rt5c-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.rt5c-nav button{flex:0 0 auto;border:1px solid rgba(255,255,255,.55);border-radius:999px;cursor:pointer;background:linear-gradient(135deg,rgba(124,58,237,.55),rgba(255,45,120,.45));color:#fff;font-weight:800;font-size:13px;padding:9px 14px;backdrop-filter:blur(10px) saturate(1.7)}
+.rt5c-tools button.active{background:linear-gradient(120deg,rgba(255,45,70,.94),rgba(255,110,60,.88))}
+.rt5c-panel{max-height:52dvh;overflow-y:auto;margin-bottom:10px;padding:16px;border-radius:28px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.13);backdrop-filter:blur(16px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.rt5c-panel[hidden]{display:none}
+.rt5c-panel-head{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px}
+.rt5c-panel-head button,.rt5c-row button{border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
+.rt5c-search{flex:1;min-width:0;width:100%;box-sizing:border-box;border-radius:999px;padding:11px 16px;border:1px solid rgba(255,255,255,.45);background:rgba(20,5,40,.45);color:#fff;font-size:15px;outline:none;margin-bottom:8px}
+.rt5c-row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.rt5c-row-main{flex:1;text-align:left;border-radius:20px!important;padding:12px 16px!important}
+.rt5c-row-main small{display:block;opacity:.75;font-weight:500;margin-top:2px}
+.rt5c-note{color:rgba(255,255,255,.85);font-size:14px;line-height:1.5}
+.rt5c-proj{margin:10px 0;padding:12px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3)}
+.rt5c-editor{width:100%;box-sizing:border-box;min-height:180px;border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.45);background:rgba(20,5,40,.5);color:#fff;font-family:ui-monospace,monospace;font-size:13px}
+.rt5c-lab{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.rt5c-lab select,.rt5c-lab input{display:block;width:100%;box-sizing:border-box;margin-top:5px;border-radius:16px;padding:12px 14px;border:1px solid rgba(255,255,255,.45);background:rgba(20,5,40,.5);color:#fff;font-size:15px}
+.rt5c-star{align-self:center;font-size:30px;color:#ffd7f2;text-shadow:0 0 18px rgba(255,120,220,.9);animation:rt5c-star 1s ease-in-out infinite}
+@keyframes rt5c-star{0%,100%{transform:scale(1) rotate(0);opacity:.7}50%{transform:scale(1.35) rotate(40deg);opacity:1}}
+.rt5c-atts{display:flex;gap:6px;flex-wrap:wrap}
+.rt5c-att{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);cursor:pointer;margin-bottom:6px}
+.rt5c-attach{flex:0 0 54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);font-size:24px;cursor:pointer;backdrop-filter:blur(10px) saturate(1.7)}
+
+/* RT 5.9 — layout code bez przycinania (390px i węższe), bez Flash/Pro */
+#rt5-code-view{overflow-x:hidden!important;max-width:100vw;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+#rt5-code-view,#rt5-code-view *{box-sizing:border-box!important}
+#rt5-code-view>*{max-width:100%;min-width:0}
+.rt5c-head{flex-wrap:wrap}
+.rt5c-models{display:none!important}
+.rt5c-nav,.rt5c-tools{display:flex;flex-wrap:wrap;overflow-x:visible!important;overflow-y:visible;
+  gap:7px;padding:0 0 8px;max-width:100%}
+.rt5c-nav button,.rt5c-tools button{flex:0 1 auto;max-width:100%;white-space:nowrap;
+  font-size:12.5px;padding:8px 12px}
+.rt5c-msgs{overflow-x:hidden!important;overflow-y:auto;padding:4px 0 12px;scrollbar-width:none;
+  -ms-overflow-style:none;min-height:0}
+.rt5c-msgs::-webkit-scrollbar,.rt5c-panel::-webkit-scrollbar,#rt5-code-view *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+.rt5c-panel{scrollbar-width:none;max-width:100%;overflow-x:hidden}
+.rt5c-msg{max-width:min(88%,100%)!important;min-width:0;overflow-wrap:anywhere}
+.rt5c-msg.me{margin-left:auto}
+.rt5c-msg.agent{margin-right:auto}
+.rt5c-msg p,.rt5c-msg pre{overflow-wrap:anywhere;word-break:break-word;max-width:100%}
+.rt5c-form{max-width:100%}
+#rt5c-input{flex:1 1 auto;min-width:0;width:auto}
+.rt5c-send,.rt5c-attach{flex:0 0 50px;width:50px;height:50px}
+.rt5c-row{flex-wrap:wrap;max-width:100%}
+.rt5c-row-main{min-width:0;overflow-wrap:anywhere}
+.rt5c-search{min-width:0}
+@media (max-width:370px){
+  .rt5c-title{font-size:23px}
+  .rt5c-nav button,.rt5c-tools button{font-size:12px;padding:7px 10px}
+  .rt5c-msg{max-width:92%!important;padding:12px 14px}
+  .rt5c-send,.rt5c-attach{flex-basis:46px;width:46px;height:46px}
+}
+
+/* RT 5.9 — widok code jak RTcode, w szkle RTT */
+.rt5c-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.rt5c-iconbtn{flex:0 0 48px;width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.13);color:#fff;font-size:20px;cursor:pointer;
+  backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.rt5c-seg{flex:1 1 auto;min-width:0;display:flex;gap:4px;padding:4px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);
+  backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.rt5c-seg button{flex:1 1 0;min-width:0;border:none;background:transparent;color:rgba(255,255,255,.85);
+  font-weight:800;font-size:15px;padding:11px 6px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.rt5c-seg button.active{background:linear-gradient(120deg,rgba(255,45,70,.94),rgba(255,110,60,.88));color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 22px rgba(255,45,70,.45)}
+.rt5c-hero{padding:7dvh 6px 0}
+.rt5c-logo{width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+  font-size:32px;font-weight:900;letter-spacing:-1px;color:#fff;
+  background:linear-gradient(135deg,rgba(124,58,237,.75),rgba(255,45,120,.7),rgba(255,150,60,.65));
+  border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(14px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px rgba(20,0,50,.45)}
+.rt5c-logo.sm{width:38px;height:38px;border-radius:12px;font-size:16px}
+.rt5c-hero h1{font-size:clamp(32px,9.5vw,42px);line-height:1.08;margin:22px 0 12px;font-weight:850;letter-spacing:-.5px}
+.rt5c-hero p{margin:0;color:rgba(255,255,255,.75);font-size:15.5px;font-weight:600}
+.rt5c-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
+.rt5c-cards button{text-align:left;border:1px solid rgba(255,255,255,.5);border-radius:24px;cursor:pointer;
+  background:rgba(255,255,255,.13);color:#fff;font-weight:800;font-size:15px;padding:16px;
+  backdrop-filter:blur(14px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);min-width:0}
+.rt5c-cards button span{display:block;font-size:20px;margin-bottom:26px;color:#ffb3e2}
+.rt5c-form{border:1px solid rgba(255,255,255,.5);border-radius:30px;padding:6px;gap:6px;align-items:center;
+  background:rgba(255,255,255,.12);backdrop-filter:blur(16px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.rt5c-form .rt5c-attach,.rt5c-mic{flex:0 0 46px;width:46px;height:46px;border-radius:50%}
+.rt5c-mic{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;font-size:19px;cursor:pointer}
+.rt5c-form #rt5c-input{background:transparent;border:none;backdrop-filter:none;padding:12px 6px}
+.rt5c-form .rt5c-send{flex:0 0 46px;width:46px;height:46px}
+.rt5c-drawer-wrap{position:fixed;inset:0;z-index:960}
+.rt5c-drawer-wrap[hidden]{display:none}
+.rt5c-scrim{position:absolute;inset:0;background:rgba(8,0,24,.55);backdrop-filter:blur(4px)}
+.rt5c-drawer{position:absolute;top:0;left:0;bottom:0;width:min(86vw,340px);display:flex;flex-direction:column;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(14px + env(safe-area-inset-bottom,0px));
+  border-radius:0 32px 32px 0;border-right:1px solid rgba(255,255,255,.55);color:#fff;
+  background:linear-gradient(165deg,rgba(90,25,140,.88),rgba(43,8,80,.94) 60%,rgba(24,3,48,.96));
+  backdrop-filter:blur(22px) saturate(1.8);box-shadow:24px 0 60px rgba(5,0,20,.5);
+  animation:rt5c-drawer-in .4s cubic-bezier(.2,1.3,.3,1) both;overflow-y:auto;scrollbar-width:none}
+@keyframes rt5c-drawer-in{from{transform:translateX(-104%)}to{transform:none}}
+.rt5c-drawer-head{display:flex;align-items:center;gap:10px;font-size:23px;margin-bottom:22px}
+.rt5c-drawer-head b{flex:1}
+.rt5c-menu{display:flex;flex-direction:column;gap:2px}
+.rt5c-menu button{display:flex;align-items:center;gap:16px;text-align:left;border:none;background:transparent;
+  color:#fff;font-size:17.5px;font-weight:650;padding:13px 6px;border-radius:16px;cursor:pointer;min-width:0}
+.rt5c-menu button:active{background:rgba(255,255,255,.14)}
+.rt5c-menu button span{flex:0 0 26px;text-align:center;font-size:19px}
+.rt5c-recent-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 8px;
+  color:rgba(255,255,255,.65);font-size:13px;font-weight:800;letter-spacing:1.5px}
+.rt5c-recent-head button{border:none;background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.rt5c-recent{display:flex;flex-direction:column;flex:1}
+.rt5c-recent-item{text-align:left;border:none;background:transparent;color:rgba(255,255,255,.92);
+  font-size:16px;padding:11px 6px;border-radius:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt5c-recent-item:active{background:rgba(255,255,255,.14)}
+.rt5c-drawer-foot{display:flex;align-items:center;gap:10px;margin-top:16px}
+.rt5c-avatar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:850;font-size:14px;background:linear-gradient(135deg,rgba(124,58,237,.85),rgba(255,45,120,.8));
+  border:1px solid rgba(255,255,255,.6)}
+.rt5c-drawer-foot .rt5c-iconbtn{flex-basis:46px;width:46px;height:46px;border-radius:50%}
+.rt5c-newconv{flex:1 1 auto;min-width:0;height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.6);
+  background:linear-gradient(120deg,rgba(124,58,237,.9),rgba(255,45,120,.85));color:#fff;
+  font-weight:850;font-size:16px;cursor:pointer;white-space:nowrap}
+@media (max-width:370px){
+  .rt5c-iconbtn{flex-basis:44px;width:44px;height:44px}
+  .rt5c-seg button{font-size:14px}
+  .rt5c-hero{padding-top:4dvh}
+  .rt5c-cards button{padding:13px;font-size:14px}
+  .rt5c-cards button span{margin-bottom:16px}
+}
+body.rt5c-drawer-open #rt5-code-view{z-index:970}
+
+/* ===== RT 6.0 — menu boczne code: zawsze ciemne szkło RTT =====
+   5.9 na telefonie: sweep szkła oznaczał widok code i malował przyciski
+   menu jasnymi pigułkami z białym tekstem, nagłówek był przycięty.
+   Tu reguły z !important wygrywają z bundlem, runtime i jasnym motywem. */
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer,
+html[data-rt5-theme="light"] body #rt5-code-view .rt5c-drawer{
+  background:radial-gradient(120% 60% at 10% 0%,rgba(255,45,120,.4),transparent 55%),
+    linear-gradient(165deg,rgba(90,25,140,.94),rgba(43,8,80,.97) 60%,rgba(24,3,48,.98))!important;
+  color:#fff!important;border-right:1px solid rgba(255,255,255,.55)!important;
+  width:min(86vw,340px)!important;max-width:86vw!important;box-sizing:border-box!important;
+  overflow-x:hidden!important;overflow-y:auto!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-head{
+  display:flex!important;align-items:center!important;gap:10px!important;
+  min-width:0!important;max-width:100%!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-head b{
+  flex:1 1 auto!important;min-width:0!important;color:#fff!important;
+  font-size:23px!important;white-space:nowrap!important;overflow:visible!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-head .rt5c-logo{flex:0 0 38px!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-head .rt5c-iconbtn{
+  flex:0 0 48px!important;width:48px!important;height:48px!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-menu{display:flex!important;flex-direction:column!important;gap:2px!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-menu button,
+html[data-rt5-theme="light"] body #rt5-code-view .rt5c-menu button{
+  display:flex!important;align-items:center!important;gap:16px!important;
+  background:transparent!important;color:#fff!important;border:none!important;
+  border-radius:16px!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  font-size:17.5px!important;font-weight:650!important;text-align:left!important;
+  padding:13px 6px!important;min-height:52px!important;max-width:100%!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-menu button:active{background:rgba(255,255,255,.16)!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-menu button span{flex:0 0 26px!important;text-align:center!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-recent-head{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  color:rgba(255,255,255,.7)!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-recent-head button{
+  background:transparent!important;color:#fff!important;border:none!important;box-shadow:none!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-recent{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-recent-item{
+  background:transparent!important;color:rgba(255,255,255,.94)!important;border:none!important;
+  box-shadow:none!important;text-align:left!important;font-size:16px!important;
+  padding:11px 6px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-foot{
+  display:flex!important;align-items:center!important;gap:10px!important;max-width:100%!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-drawer-foot .rt5c-iconbtn{
+  background:rgba(255,255,255,.14)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.55)!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-newconv{
+  background:linear-gradient(120deg,rgba(124,58,237,.92),rgba(255,45,120,.88))!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.6)!important}
+html[data-rt5-theme] body #rt5-code-view .rt5c-avatar{color:#fff!important}
