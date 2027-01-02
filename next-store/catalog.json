@@ -22,7 +22,11 @@
         "org.fossify.gallery",
         "com.kunzisoft.keepass.libre",
         "de.danoeh.antennapod"
-      ]
+      ],
+      "en": {
+        "title": "A good start",
+        "subtitle": "Things you will end up installing anyway"
+      }
     },
     {
       "title": "Gry bez reklam",
@@ -36,7 +40,11 @@
         "org.lichess.mobileV2",
         "name.boyle.chris.sgtpuzzles",
         "org.ppsspp.ppsspp"
-      ]
+      ],
+      "en": {
+        "title": "Games without ads",
+        "subtitle": "And without loot boxes"
+      }
     },
     {
       "title": "Dla majsterkowiczów",
@@ -49,7 +57,11 @@
         "org.fossify.filemanager",
         "me.zhanghai.android.files",
         "com.emanuelef.remote_capture"
-      ]
+      ],
+      "en": {
+        "title": "For tinkerers",
+        "subtitle": "Terminals, editors and networking"
+      }
     }
   ],
   "apps": [
@@ -104,7 +116,11 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "com.google.android.c2dm.permission.RECEIVE",
         "com.risemessenger.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-      ]
+      ],
+      "en": {
+        "summary": "A messenger where you hand a photo to another phone with your palm",
+        "description": "Chats, video, games, an assistant and RT Fall in one app.\n\nYou pass a photo, a video or a game to another phone with your hand."
+      }
     },
     {
       "package": "dev.next.launcher",
@@ -134,7 +150,11 @@
         "android.permission.REQUEST_INSTALL_PACKAGES",
         "android.permission.SET_WALLPAPER",
         "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
-      ]
+      ],
+      "en": {
+        "summary": "Liquid glass, live wallpapers and animations you can interrupt mid-flight",
+        "description": "A launcher for Android 8.0 and newer: several home pages, widgets, liquid glass, live wallpapers and animations you can interrupt mid-flight."
+      }
     },
     {
       "package": "dev.next.store",
@@ -168,7 +188,11 @@
         "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
         "android.permission.WAKE_LOCK",
         "dev.next.store.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-      ]
+      ],
+      "en": {
+        "summary": "This store",
+        "whatsNew": "Apps by one author stand together"
+      }
     }
   ]
 }
