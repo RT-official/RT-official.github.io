@@ -131,6 +131,40 @@
         "android.permission.SET_WALLPAPER",
         "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
       ]
+    },
+    {
+      "package": "dev.next.store",
+      "name": "Next Store",
+      "summary": "Ten sklep",
+      "author": "RT-official",
+      "whatsNew": "Ikony wróciły, sklep działa bez klucza, nowy ekran publikowania aplikacji",
+      "categories": [
+        "App Store & Updater"
+      ],
+      "added": 1798849327632,
+      "updated": 1798849327632,
+      "versionName": "1.1",
+      "versionCode": 4,
+      "minSdk": 26,
+      "targetSdk": 37,
+      "size": 2553506,
+      "sha256": "7f6581f7f0886cde061eadac8941770063692db1692a126b4705e2fec6dd7ae3",
+      "signer": "1ca93ae1524ef53c72949e3cad0a726ed61271cf36b3fd05da30a24c836d10be",
+      "apk": "apk/NextStore-1.1.apk",
+      "permissions": [
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.QUERY_ALL_PACKAGES",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+        "android.permission.WAKE_LOCK",
+        "dev.next.store.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ]
     }
   ]
 }
