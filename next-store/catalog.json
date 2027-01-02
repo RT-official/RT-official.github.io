@@ -160,25 +160,26 @@
       "package": "dev.next.store",
       "name": "Next Store",
       "summary": "Ten sklep",
+      "icon": "icons/dev.next.store.png",
       "author": "RT-official",
-      "whatsNew": "Zakładka „Ja” z publikacjami, statystykami i kontem. Sklep mówi też po angielsku.",
+      "whatsNew": "Zakładka „Ja” od razu widzi wycofane aplikacje. Next Store ma wreszcie swoją ikonę.",
       "en": {
         "summary": "This store",
-        "whatsNew": "A new Me tab with your publications, statistics and account. The store now speaks English."
+        "whatsNew": "The Me tab notices removed apps right away. Next Store finally has its own icon."
       },
       "categories": [
         "App Store & Updater"
       ],
       "added": 1798849327632,
-      "updated": 1798853012974,
-      "versionName": "1.2",
-      "versionCode": 8,
+      "updated": 1798853959895,
+      "versionName": "1.2.1",
+      "versionCode": 9,
       "minSdk": 26,
       "targetSdk": 37,
       "size": 2589602,
-      "sha256": "9554663847dbf07e63780bc90bbb0a831e2a41ecad86868653258e5676c532b0",
+      "sha256": "d25ac18b250889c8505b83467338280c4746fa07a2196493fa032fda7b7e416d",
       "signer": "1ca93ae1524ef53c72949e3cad0a726ed61271cf36b3fd05da30a24c836d10be",
-      "apk": "apk/NextStore-1.2.apk",
+      "apk": "apk/NextStore-1.2.1.apk",
       "permissions": [
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.FOREGROUND_SERVICE",
