@@ -1,5 +1,9 @@
 {
   "format": 1,
+  "publish": {
+    "repo": "RT-official/next-store-apps",
+    "clientId": "Ov23liIAxTgFTJeTKxzx"
+  },
   "featured": [
     "com.risemessenger.app",
     "dev.next.launcher"
