@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "featured": [
+    "com.risemessenger.app",
+    "dev.next.launcher"
+  ],
+  "collections": [
+    {
+      "title": "Na dobry początek",
+      "subtitle": "Rzeczy, które i tak prędzej czy później zainstalujesz",
+      "packages": [
+        "org.videolan.vlc",
+        "org.mozilla.fennec_fdroid",
+        "com.beemdevelopment.aegis",
+        "org.localsend.localsend_app",
+        "app.organicmaps",
+        "net.thunderbird.android",
+        "org.fossify.gallery",
+        "com.kunzisoft.keepass.libre",
+        "de.danoeh.antennapod"
+      ]
+    },
+    {
+      "title": "Gry bez reklam",
+      "subtitle": "I bez skrzynek z niespodzianką",
+      "packages": [
+        "com.shatteredpixel.shatteredpixeldungeon",
+        "com.unciv.app",
+        "net.minetest.minetest",
+        "io.anuke.mindustry",
+        "org.supertuxkart.stk",
+        "org.lichess.mobileV2",
+        "name.boyle.chris.sgtpuzzles",
+        "org.ppsspp.ppsspp"
+      ]
+    },
+    {
+      "title": "Dla majsterkowiczów",
+      "subtitle": "Terminale, edytory i sieć",
+      "packages": [
+        "com.termux",
+        "org.connectbot",
+        "com.aurora.store",
+        "com.foxdebug.acode",
+        "org.fossify.filemanager",
+        "me.zhanghai.android.files",
+        "com.emanuelef.remote_capture"
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "package": "com.risemessenger.app",
+      "name": "RT Next",
+      "summary": "Komunikator, w którym zdjęcie podajesz dłonią na drugi telefon",
+      "description": "Rozmowy, wideo, gry, asystent i RT Fall w jednej aplikacji.\n\nZdjęcie, film albo grę przekazujesz dłonią na drugi telefon.",
+      "author": "RT-official",
+      "website": "https://rt-official.github.io/",
+      "icon": "icons/com.risemessenger.app.png",
+      "banner": "https://raw.githubusercontent.com/RT-official/RT-official.github.io/main/next/podglad.jpg",
+      "screenshots": [
+        "https://raw.githubusercontent.com/RT-official/RT-official.github.io/main/next/czaty.webp",
+        "https://raw.githubusercontent.com/RT-official/RT-official.github.io/main/next/rozmowa.webp",
+        "https://raw.githubusercontent.com/RT-official/RT-official.github.io/main/next/wideo.webp",
+        "https://raw.githubusercontent.com/RT-official/RT-official.github.io/main/next/asystent.webp"
+      ],
+      "categories": [
+        "Messaging"
+      ],
+      "added": 1798588800000,
+      "updated": 1798588800000,
+      "versionName": "8.7",
+      "versionCode": 545,
+      "minSdk": 24,
+      "targetSdk": 36,
+      "size": 187701932,
+      "sha256": "395059be9242866324764b3d93cbe532553ab63fb9e29a7bfb939db1f5a61dc2",
+      "signer": "244fd6684746ea97f5151cb2b2fe5a91f882102f60939f967e0d22a69766224a",
+      "apk": "https://github.com/RT-official/rtcode/releases/download/rt-pomoc-3-46-44/RT-8.7.apk",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.BLUETOOTH_ADVERTISE",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.CAMERA",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+        "android.permission.INTERNET",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.RECORD_VIDEO",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "com.risemessenger.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ]
+    },
+    {
+      "package": "dev.next.launcher",
+      "name": "Next Launcher",
+      "summary": "Płynne szkło, ruchome tapety i animacje, które można przerwać w locie",
+      "description": "Launcher na Androida 8.0 i nowsze: kilka ekranów głównych, widżety, płynne szkło, ruchome tapety i animacje, które można przerwać w locie.",
+      "author": "RT-official",
+      "website": "https://github.com/RT-official/next-launcher",
+      "icon": "icons/dev.next.launcher.png",
+      "categories": [
+        "Launcher"
+      ],
+      "added": 1798588800000,
+      "updated": 1798588800000,
+      "versionName": "3.2",
+      "versionCode": 11,
+      "minSdk": 26,
+      "targetSdk": 35,
+      "size": 1021264,
+      "sha256": "aff2347afa4d8c7f3fde4f3f88be0c4703e6caff48b645a73256df5e8475fc0b",
+      "signer": "4b60f54c406a2178f5d5340a1dae1b3d3991af987650622044757534010a02a3",
+      "apk": "https://raw.githubusercontent.com/RT-official/next-launcher/9debfd72a04d55925a65ef2089406d58fb225609/next-launcher-3.2.apk",
+      "permissions": [
+        "android.permission.EXPAND_STATUS_BAR",
+        "android.permission.INTERNET",
+        "android.permission.REQUEST_DELETE_PACKAGES",
+        "android.permission.REQUEST_INSTALL_PACKAGES",
+        "android.permission.SET_WALLPAPER",
+        "android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION"
+      ]
+    }
+  ]
+}
