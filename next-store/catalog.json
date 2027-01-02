@@ -162,24 +162,24 @@
       "summary": "Ten sklep",
       "icon": "icons/dev.next.store.png",
       "author": "RT-official",
-      "whatsNew": "Zakładka „Ja” od razu widzi wycofane aplikacje. Next Store ma wreszcie swoją ikonę.",
+      "whatsNew": "Przycisk „Aktualizuj” w zakładce „Ja”: wybierasz nowy APK i piszesz, co nowego. Reszta jest już wpisana.",
       "en": {
         "summary": "This store",
-        "whatsNew": "The Me tab notices removed apps right away. Next Store finally has its own icon."
+        "whatsNew": "An Update button in the Me tab: pick the new APK and write what's new. The rest is already filled in."
       },
       "categories": [
         "App Store & Updater"
       ],
       "added": 1798849327632,
-      "updated": 1798853959895,
-      "versionName": "1.2.1",
-      "versionCode": 9,
+      "updated": 1798855100390,
+      "versionName": "1.3",
+      "versionCode": 10,
       "minSdk": 26,
       "targetSdk": 37,
       "size": 2589602,
-      "sha256": "d25ac18b250889c8505b83467338280c4746fa07a2196493fa032fda7b7e416d",
+      "sha256": "59cec44f95cf29b02e21427faa0c39315ad83b7b1e59a04aac41a7e0d22441c1",
       "signer": "1ca93ae1524ef53c72949e3cad0a726ed61271cf36b3fd05da30a24c836d10be",
-      "apk": "apk/NextStore-1.2.1.apk",
+      "apk": "apk/NextStore-1.3.apk",
       "permissions": [
         "android.permission.ACCESS_NETWORK_STATE",
         "android.permission.FOREGROUND_SERVICE",
